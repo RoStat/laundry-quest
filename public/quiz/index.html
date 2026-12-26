@@ -13,7 +13,8 @@ button{font-family:inherit;cursor:pointer;border:0;color:#fff}
 button:focus{outline:4px solid #ffd166;outline-offset:3px}
 input{font-family:inherit}
 .c0{background:#e63946}.c1{background:#1d7fe0}.c2{background:#e08e00}.c3{background:#2a9d55}
-.av{display:inline-block;border-radius:50%;text-align:center;font-weight:bold;color:#fff;text-transform:uppercase;flex:none}
+.av{display:inline-block;border-radius:50%;text-align:center;font-weight:bold;color:#fff;text-transform:uppercase;flex:none;background-size:cover;background-position:center}
+.av.pic{box-shadow:0 0 0 2px #fff}
 
 /* ---------- Cafard ---------- */
 .roach{width:100%;height:100%;display:block;animation:bob 2.4s ease-in-out infinite}
@@ -60,6 +61,11 @@ input{font-family:inherit}
 .colors{display:flex;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
 .colors button{width:40px;height:40px;border-radius:50%;margin:5px;border:4px solid transparent}
 .colors button.on{border-color:#fff;transform:scale(1.15)}
+.chars{display:flex;justify-content:space-between;margin-bottom:14px}
+.chars button{width:23.5%;background:#14102a;border:3px solid #4a3f86;border-radius:14px;padding:6px 2px;font-size:13px;font-weight:bold}
+.chars button.on{border-color:#ffd166;background:#3a2f73}
+.chars img{display:block;width:100%;border-radius:50%;margin-bottom:4px;pointer-events:none}
+.chars span{pointer-events:none}
 .seg{display:flex;margin-bottom:12px;border-radius:12px;overflow:hidden}
 .seg button{flex:1;padding:13px 4px;font-size:16px;font-weight:bold;background:#3a2f73;border-right:2px solid #211a45}
 .seg button:last-child{border-right:0}
@@ -194,6 +200,9 @@ var RT_KEY = 'sb_publishable_YlhHuuPk8wHFvAp9tmNGpw_f7SpbEtT';
 var LETTERS = ['A','B','C','D'];
 var COLORS = ['#e63946','#f77f00','#e0a100','#2a9d55','#17a2a2','#1d7fe0','#5e60ce','#9d4edd','#d63384','#8d6e63','#607d8b','#3f8f3f'];
 var LVL = ['Mixte','Facile','Corsé'];
+var CHARS = ['Jteub','Daron','Tarine','Silfrère'];
+var CHAR_JOIN = ['Jteub débarque ! Planquez le saucisson.','Le Daron est dans la place. Respect aux anciens… et à celui qui paie l\'électricité.','Tarine entre en scène ! Mes antennes en frétillent.','Silfrère arrive en maillot. Il va falloir courir, les amis.'];
+function ck(v){ v = (v == null ? -1 : v | 0); return (v >= 0 && v < CHARS.length) ? v : -1; }
 var T_INTRO = 6500, T_REVEAL = 7500, T_SCORES = 6500, T_GRACE = 800;
 
 /* ---------- Questions : [catégorie, niveau(1 facile / 2 corsé), question, BONNE réponse, 3 mauvaises] ---------- */
@@ -313,7 +322,7 @@ function fill(s, o){ return s.replace(/\{(\w+)\}/g, function(m, k){ return o[k] 
 function load(k){ try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
 function save(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 function param(k){ var m = new RegExp('[?&]' + k + '(?:=([^&]*))?(?:&|$)').exec(location.search); return m ? decodeURIComponent(m[1] || '1') : null; }
-function av(p, cls){ var c = COLORS[(p.a | 0) % COLORS.length]; return '<span class="av ' + (cls || '') + '" style="background:' + c + '">' + esc(String(p.n || '?').charAt(0)) + '</span>'; }
+function av(p, cls){ var c = COLORS[(p.a | 0) % COLORS.length], k = ck(p.k); if (k >= 0) return '<span class="av pic ' + (cls || '') + '" style="background-color:' + c + ';background-image:url(av/' + k + '.jpg)"></span>'; return '<span class="av ' + (cls || '') + '" style="background:' + c + '">' + esc(String(p.n || '?').charAt(0)) + '</span>'; }
 function ord(r){ return r === 1 ? '1er' : r + 'e'; }
 function each(sel, fn){ Array.prototype.slice.call(document.querySelectorAll(sel)).forEach(fn); }
 function wake(){ try { if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(function(){}); } catch (e) {} }
@@ -425,7 +434,7 @@ function hostStart(){
   H = { code: fresh ? old.code : newCode(), players: {}, order: [], qi: -1, phase: 'lobby', q: null, tEnd: 0, timer: null, tick: null,
         set: (fresh && old.set) || { nq: 12, lvl: 0, dur: 15 }, up: false, firstDone: false };
   if (fresh) {
-    (old.players || []).forEach(function(p){ H.players[p.id] = { id: p.id, name: p.name, av: p.av, score: p.score || 0, streak: p.streak || 0, last: 0, cur: null, d: 0, ok: null, ch: -1 }; });
+    (old.players || []).forEach(function(p){ H.players[p.id] = { id: p.id, name: p.name, av: p.av, k: ck(p.k), score: p.score || 0, streak: p.streak || 0, last: 0, cur: null, d: 0, ok: null, ch: -1 }; });
     if (old.order && old.order.length && old.qi >= 0 && old.qi < old.order.length - 1 && old.phase !== 'lobby' && old.phase !== 'final') {
       H.order = old.order; H.qi = old.qi; H.phase = 'scores';
     }
@@ -442,7 +451,7 @@ function newCode(){ var a = 'ABCDEFGHJKLMNPQRSTUVWXYZ', s = ''; for (var i = 0; 
 function after(fn, ms){ if (H.timer) clearTimeout(H.timer); H.timer = setTimeout(function(){ H.timer = null; fn(); }, ms); }
 function hSave(){
   save('cafard_host', { code: H.code, at: Date.now(), set: H.set, order: H.order, qi: H.qi, phase: H.phase,
-    players: hList().map(function(p){ return { id: p.id, name: p.name, av: p.av, score: p.score, streak: p.streak }; }) });
+    players: hList().map(function(p){ return { id: p.id, name: p.name, av: p.av, k: p.k, score: p.score, streak: p.streak }; }) });
 }
 function hList(){ var a = []; for (var k in H.players) if (H.players.hasOwnProperty(k)) a.push(H.players[k]); return a; }
 function online(p){ return Date.now() - p.last < 9000; }
@@ -454,7 +463,7 @@ function hRanked(){
 function hSnap(){
   var now = Date.now(), ph = H.phase, res = (ph === 'reveal' || ph === 'scores' || ph === 'final');
   var s = { ph: ph, qi: H.qi, n: H.order.length || H.set.nq, set: H.set, P: hRanked().map(function(p){
-    var o = { id: p.id, n: p.name, a: p.av, s: p.score, r: p.rank, on: online(p) ? 1 : 0 };
+    var o = { id: p.id, n: p.name, a: p.av, k: p.k, s: p.score, r: p.rank, on: online(p) ? 1 : 0 };
     if (ph === 'question') o.an = p.cur ? 1 : 0;
     if (res) { o.d = p.d; o.ok = p.ok ? 1 : 0; o.ch = p.ch; }
     return o; }) };
@@ -474,13 +483,13 @@ function hOnMsg(ev, d){
     if (!p) {
       if (hList().length >= 12) return;
       p = H.players[d.id] = { id: d.id, name: '', av: 0, score: 0, streak: 0, last: 0, cur: null, d: 0, ok: null, ch: -1 };
-      p.name = String(d.n || 'Joueur').slice(0, 12); p.av = d.a | 0; p.last = Date.now();
-      SFX.join(); say(fill(pick(L.join), { n: p.name }), 'happy', H.phase === 'lobby');
+      p.name = String(d.n || 'Joueur').slice(0, 12); p.av = d.a | 0; p.k = ck(d.k); p.last = Date.now();
+      SFX.join(); say(p.k >= 0 && p.name === CHARS[p.k] ? CHAR_JOIN[p.k] : fill(pick(L.join), { n: p.name }), 'happy', H.phase === 'lobby');
       hSave(); hPlayers(); hCast(); return;
     }
     var was = online(p); p.last = Date.now();
     var nm = String(d.n || 'Joueur').slice(0, 12);
-    if (nm !== p.name || (d.a | 0) !== p.av || !was) { p.name = nm; p.av = d.a | 0; hPlayers(); hCast(); }
+    if (nm !== p.name || (d.a | 0) !== p.av || ck(d.k) !== p.k || !was) { p.name = nm; p.av = d.a | 0; p.k = ck(d.k); hSave(); hPlayers(); hCast(); }
     return;
   }
   if (!p) return;
@@ -616,7 +625,7 @@ function tileHTML(q, okIdx, ps){
     var cls = 'tile c' + i, who = '';
     if (okIdx >= 0) {
       cls += (i === okIdx ? ' good' : ' bad');
-      ps.forEach(function(p){ if (p.ch === i) who += av({ n: p.name, a: p.av }); });
+      ps.forEach(function(p){ if (p.ch === i) who += av({ n: p.name, a: p.av, k: p.k }); });
     }
     h += '<div class="tilew"><div class="' + cls + '"><span class="let">' + LETTERS[i] + '</span><span class="tx">' + esc(q.c[i]) + '</span><div class="who">' + who + '</div></div></div>';
   }
@@ -625,7 +634,7 @@ function tileHTML(q, okIdx, ps){
 function scoreRows(r, compact){
   var max = Math.max(1, r.length ? r[0].score : 1);
   return r.map(function(p){
-    return '<div class="srow' + (compact ? ' compact' : '') + '"><span class="rg">' + p.rank + '.</span>' + av({ n: p.name, a: p.av }) + '<span class="nm">' + esc(p.name) + '</span>' +
+    return '<div class="srow' + (compact ? ' compact' : '') + '"><span class="rg">' + p.rank + '.</span>' + av({ n: p.name, a: p.av, k: p.k }) + '<span class="nm">' + esc(p.name) + '</span>' +
       '<span class="barw"><span class="bar" data-w="' + Math.round(100 * p.score / max) + '" style="display:block;background:' + COLORS[p.av % COLORS.length] + '"></span></span>' +
       '<span class="sc">' + fmt(p.score) + '</span>' + (compact ? '' : '<span class="dl' + (p.d ? '' : ' z') + '">' + (p.d ? '+' + fmt(p.d) : '—') + '</span>') + '</div>';
   }).join('');
@@ -674,7 +683,7 @@ function hStage(){
   }
   else if (ph === 'final') {
     var r = hRanked(), pod = function(p, k){
-      return p ? '<div class="pod p' + k + '">' + av({ n: p.name, a: p.av }) + '<div class="nm">' + esc(p.name) + '</div><div class="sc">' + fmt(p.score) + ' pts</div><div class="blk">' + k + '</div></div>' : '';
+      return p ? '<div class="pod p' + k + '">' + av({ n: p.name, a: p.av, k: p.k }) + '<div class="nm">' + esc(p.name) + '</div><div class="sc">' + fmt(p.score) + ' pts</div><div class="blk">' + k + '</div></div>' : '';
     };
     st.innerHTML = '<div class="final"><div class="sh">Podium final</div><div class="podium">' + pod(r[1], 2) + pod(r[0], 1) + pod(r[2], 3) + '</div>' +
       '<div class="rest">' + scoreRows(r.slice(3), true) + '</div></div>';
@@ -685,13 +694,13 @@ function hPlayers(){
   var el = $('plist'); if (!el) return;
   var ph = H.phase, ps = hList();
   if (ph === 'lobby') {
-    el.innerHTML = ps.length ? ps.map(function(p){ return '<div class="pchip' + (online(p) ? '' : ' off') + '">' + av({ n: p.name, a: p.av }) + esc(p.name) + '</div>'; }).join('')
+    el.innerHTML = ps.length ? ps.map(function(p){ return '<div class="pchip' + (online(p) ? '' : ' off') + '">' + av({ n: p.name, a: p.av, k: p.k }) + esc(p.name) + '</div>'; }).join('')
       : '<div class="pchip" style="background:none;color:#b9b3d6">En attente de joueurs…</div>';
     hFoot();
   } else if (ph === 'question') {
-    el.innerHTML = ps.map(function(p){ return '<div class="pchip' + (p.cur ? ' lit' : (online(p) ? '' : ' off')) + '">' + av({ n: p.name, a: p.av }) + esc(p.name) + '</div>'; }).join('');
+    el.innerHTML = ps.map(function(p){ return '<div class="pchip' + (p.cur ? ' lit' : (online(p) ? '' : ' off')) + '">' + av({ n: p.name, a: p.av, k: p.k }) + esc(p.name) + '</div>'; }).join('');
   } else if (ph === 'reveal') {
-    el.innerHTML = hRanked().map(function(p){ return '<div class="pchip">' + av({ n: p.name, a: p.av }) + esc(p.name) + '<span class="gain' + (p.d ? '' : ' z') + '">' + (p.d ? '+' + fmt(p.d) : (p.ch < 0 ? '…' : '✗')) + '</span></div>'; }).join('');
+    el.innerHTML = hRanked().map(function(p){ return '<div class="pchip">' + av({ n: p.name, a: p.av, k: p.k }) + esc(p.name) + '<span class="gain' + (p.d ? '' : ' z') + '">' + (p.d ? '+' + fmt(p.d) : (p.ch < 0 ? '…' : '✗')) + '</span></div>'; }).join('');
   }
 }
 function hFoot(){
@@ -714,17 +723,26 @@ function playerStart(){
   var me = load('cafard_me') || {};
   if (!me.id) me.id = 'p' + Date.now().toString(36) + rnd(1e6).toString(36);
   if (me.a == null) me.a = rnd(COLORS.length);
+  me.k = ck(me.k);
   P = { me: me, room: (param('r') || me.room || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4), joined: false, up: false, S: null, lastState: 0, my: null, shown: null, key: '' };
   if (param('r') && me.n && me.room === P.room) { pJoin(); } else { pForm(); }
 }
 function pForm(){
   var me = P.me;
   $app.innerHTML = '<div class="ph"><div class="ph-mid"><div style="width:120px;height:144px;margin:0 auto" class="mood-happy">' + roachSVG() + '</div>' +
-    '<h2>Le Grand Quiz du Cafard</h2><div class="card"><label class="lbl">Ton prénom</label><input class="fld" id="fN" maxlength="12" autocomplete="off" value="' + esc(me.n || '') + '">' +
+    '<h2>Le Grand Quiz du Cafard</h2><div class="card"><label class="lbl">Qui es-tu ?</label><div class="chars" id="fK">' + CHARS.map(function(c, i){ return '<button data-k="' + i + '" class="' + (i === me.k ? 'on' : '') + '"><img src="av/' + i + '.jpg" alt=""><span>' + c + '</span></button>'; }).join('') + '</div><label class="lbl">Ton prénom (ou un invité)</label><input class="fld" id="fN" maxlength="12" autocomplete="off" value="' + esc(me.n || '') + '">' +
     '<label class="lbl">Code affiché sur la télé</label><input class="fld code" id="fR" maxlength="4" autocomplete="off" autocapitalize="characters" value="' + esc(P.room) + '">' +
     '<label class="lbl">Ta couleur</label><div class="colors" id="fC">' + COLORS.map(function(c, i){ return '<button data-i="' + i + '" class="' + (i === me.a ? 'on' : '') + '" style="background:' + c + '"></button>'; }).join('') + '</div>' +
     '<button class="bigbtn alt" id="fGo">Entrer dans la partie</button></div></div></div>';
   $('fC').onclick = function(e){ var i = e.target.getAttribute('data-i'); if (i == null) return; me.a = +i; each('#fC button', function(b){ b.className = (+b.getAttribute('data-i') === me.a) ? 'on' : ''; }); };
+  $('fK').onclick = function(e){
+    var b = e.target; while (b && b !== this && !b.getAttribute('data-k')) b = b.parentNode;
+    if (!b || b === this) return;
+    var k = +b.getAttribute('data-k'), cur = $('fN').value.trim();
+    me.k = (me.k === k) ? -1 : k;
+    if (me.k >= 0 && (!cur || CHARS.indexOf(cur) >= 0)) $('fN').value = CHARS[k];
+    each('#fK button', function(x){ x.className = (+x.getAttribute('data-k') === me.k) ? 'on' : ''; });
+  };
   $('fGo').onclick = function(){
     var n = $('fN').value.replace(/\s+/g, ' ').trim().slice(0, 12), r = $('fR').value.toUpperCase().replace(/[^A-Z]/g, '');
     if (!n) { $('fN').focus(); return; }
@@ -741,7 +759,7 @@ function pJoin(){
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) { wake(); P.relay.kick(); pHi(); } });
   pRender();
 }
-function pHi(){ if (P.relay) P.relay.send('hi', { id: P.me.id, n: P.me.n, a: P.me.a }); }
+function pHi(){ if (P.relay) P.relay.send('hi', { id: P.me.id, n: P.me.n, a: P.me.a, k: P.me.k }); }
 function pSend(ev, extra){ var d = extra || {}; d.id = P.me.id; return P.relay.send(ev, d); }
 function pMe(){ var S = P.S; if (!S) return null; for (var i = 0; i < S.P.length; i++) if (S.P[i].id === P.me.id) return S.P[i]; return null; }
 function pOnMsg(ev, d){
@@ -770,7 +788,7 @@ function pAnswer(ch){
   pRender();
 }
 function pTop(m){
-  return '<div class="ph-top"><span class="me">' + av({ n: P.me.n, a: P.me.a }) + esc(P.me.n) + '</span><span>' + (m ? fmt(m.s) + ' pts · ' : '') + 'Salle ' + esc(P.room) + '</span></div>';
+  return '<div class="ph-top"><span class="me">' + av({ n: P.me.n, a: P.me.a, k: P.me.k }) + esc(P.me.n) + '</span><span>' + (m ? fmt(m.s) + ' pts · ' : '') + 'Salle ' + esc(P.room) + '</span></div>';
 }
 function seg(name, vals, labels, cur){
   return '<div class="seg" data-k="' + name + '">' + vals.map(function(v, i){ return '<button data-v="' + v + '" class="' + (v === cur ? 'on' : '') + '">' + labels[i] + '</button>'; }).join('') + '</div>';
@@ -785,7 +803,7 @@ function pRender(){
       '<button class="bigbtn" id="pBack">Changer de code</button></div></div>' + net + '</div>';
   }
   else if (S.ph === 'lobby') {
-    key = 'lobby' + P.up + JSON.stringify(S.set) + S.P.map(function(p){ return p.id + p.n + p.a + p.on; }).join();
+    key = 'lobby' + P.up + JSON.stringify(S.set) + S.P.map(function(p){ return p.id + p.n + p.a + p.k + p.on; }).join();
     h = '<div class="ph">' + pTop(null) + '<div class="ph-mid"><div class="card"><h2>Tu es dans la partie !</h2><p class="sub">Regarde la télé. Quand tout le monde est là, lance la partie.</p>' +
       '<div class="plist-ph">' + S.P.map(function(p){ return '<span class="chip' + (p.on ? '' : ' off') + '">' + av(p) + esc(p.n) + '</span>'; }).join('') + '</div></div>' +
       '<div class="card"><label class="lbl">Nombre de questions</label>' + seg('nq', [8, 12, 20], ['8', '12', '20'], S.set.nq) +
