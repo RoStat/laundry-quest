@@ -155,6 +155,8 @@ var SFX = {
   win: function(){ [523, 659, 784, 1047, 784, 1047].forEach(function(f, i){ beep(f, .28, 'triangle', .16, i * .16); }); }
 };
 var voiceGen = 0, voiceEl = null, mus = { el: null, slot: '' };
+/* Certains navigateurs refusent de jouer du son tant que personne n'a cliqué sur la page : on l'affiche. */
+function blocked(e){ if (e && e.name === 'NotAllowedError') { var u = $('unlock'); if (u) u.style.display = 'block'; } }
 function duck(on){ if (mus.el) { try { mus.el.volume = on ? 0.09 : 0.3; } catch (e) {} } }
 function stopVoice(){ voiceGen++; if (voiceEl) { try { voiceEl.pause(); } catch (e) {} voiceEl = null; } try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} duck(false); }
 function speak(x){
@@ -171,7 +173,7 @@ function speak(x){
       try {
         var a = new Audio('voice/' + id + '.mp3'); voiceEl = a; duck(true);
         a.onended = go; a.onerror = go;
-        var pr = a.play(); if (pr && pr.catch) pr.catch(go);
+        var pr = a.play(); if (pr && pr.catch) pr.catch(function(e){ blocked(e); go(); });
       } catch (e) { go(); }
     } else if (window.speechSynthesis && window.SpeechSynthesisUtterance) {
       try {
@@ -192,7 +194,7 @@ function music(slot){
   if (!slot) return;
   try {
     var a = new Audio('music/' + slot + '.mp3'); a.loop = true; a.volume = 0.3; a.onerror = function(){};
-    mus.el = a; var pr = a.play(); if (pr && pr.catch) pr.catch(function(){});
+    mus.el = a; var pr = a.play(); if (pr && pr.catch) pr.catch(blocked);
   } catch (e) {}
 }
 
@@ -239,7 +241,7 @@ function hostStart(){
   setInterval(hCast, 2000);
   setInterval(function(){ if (H.phase === 'lobby') { hLive(); if (!H.talkUntil || Date.now() > H.talkUntil + 9000) say(pick(L.lobby), 'happy', false); } }, 4000);
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) { wake(); H.relay.kick(); } });
-  var unlock = function(){ audioInit(); if (mus.el && mus.el.paused) { var pr = mus.el.play(); if (pr && pr.catch) pr.catch(function(){}); } };
+  var unlock = function(){ audioInit(); var u = $('unlock'); if (u) u.style.display = 'none'; if (mus.el && mus.el.paused) { var pr = mus.el.play(); if (pr && pr.catch) pr.catch(function(){}); } };
   document.addEventListener('click', unlock); document.addEventListener('keydown', unlock);
   hStage(); hMusic();
   if (H.phase === 'scores') { say(L.resume[0], 'smug', true); after(nextStage, 5500); }
@@ -666,7 +668,8 @@ function hShell(){
     '<div class="roachbox mood-happy" id="roach">' + roachSVG() + '</div><div class="nameplate">Gégé le Cafard</div></div>' +
     '<div class="tv-right"><div class="top"><div class="logo">LE GRAND QUIZ DU CAFARD</div><div class="top-r"><span class="qc" id="qc"></span>Salle<b>' + H.code + '</b></div></div>' +
     '<div class="stage" id="stage"></div></div>' +
-    '<div class="ctl"><button id="bSnd">Bruitages : oui</button><button id="bVox">Voix : oui</button><button id="bMus">Musique : oui</button><button id="bNew">Nouvelle salle</button></div><div id="toast"></div><div id="confetti"></div></div>';
+    '<div class="ctl"><button id="bSnd">Bruitages : oui</button><button id="bVox">Voix : oui</button><button id="bMus">Musique : oui</button><button id="bNew">Nouvelle salle</button></div><div id="toast"></div><div id="confetti"></div>' +
+    '<div id="unlock" style="display:none;position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:9;background:#ffd166;color:#1a1433;font-weight:bold;font-size:1.5rem;padding:.7rem 1.4rem;border-radius:.8rem;cursor:pointer">Son bloqué par le navigateur : cliquez sur cette page (ou touche OK) pour l\'activer</div></div>';
   $('bSnd').onclick = function(){ soundOn = !soundOn; this.textContent = 'Bruitages : ' + (soundOn ? 'oui' : 'non'); audioInit(); };
   $('bVox').onclick = function(){ voiceOn = !voiceOn; this.textContent = 'Voix : ' + (voiceOn ? 'oui' : 'non'); if (!voiceOn) stopVoice(); };
   $('bMus').onclick = function(){ musicOn = !musicOn; this.textContent = 'Musique : ' + (musicOn ? 'oui' : 'non'); hMusic(); };
@@ -1263,6 +1266,6 @@ function home(){
   var big = window.innerWidth >= 1000 && !('ontouchstart' in window);
   try { $(big ? 'hT' : 'hP').focus(); } catch (e) {}
 }
-window.__cafard = { host: function(){ return H; }, player: function(){ return P; } };
+window.__cafard = { host: function(){ return H; }, player: function(){ return P; }, music: function(){ return mus; } };
 home();
 })();
