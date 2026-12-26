@@ -12,7 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public', 'quiz')
 OUT = os.path.join(ROOT, 'voice')
 # Prononciation : ce que le moteur vocal doit lire à la place du texte affiché.
-ALIAS = {'Jteub': 'Chteub'}
+ALIAS = {'Jteub': 'Jiteub'}
 
 DUMP = r"""
 global.window = {}; require(process.argv[1]);
@@ -45,14 +45,15 @@ def main():
     vox, jobs, secs = {}, [], 0.0
     tmp = tempfile.mkdtemp()
     for t in texts:
-        vid = hashlib.sha1(t.encode('utf-8')).hexdigest()[:8]
+        spoken = t
+        for a, b in ALIAS.items():
+            spoken = spoken.replace(a, b)
+        # L'identifiant dépend du texte prononcé : changer une prononciation change le nom du fichier (pas de vieux cache).
+        vid = hashlib.sha1(spoken.encode('utf-8')).hexdigest()[:8]
         vox[t] = vid
         mp3 = os.path.join(OUT, vid + '.mp3')
         if os.path.exists(mp3):
             continue
-        spoken = t
-        for a, b in ALIAS.items():
-            spoken = spoken.replace(a, b)
         wav = os.path.join(tmp, vid + '.wav')
         with wave.open(wav, 'wb') as f:
             voice.synthesize_wav(spoken, f, syn_config=cfg)
