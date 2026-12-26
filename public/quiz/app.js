@@ -19,7 +19,7 @@ var SP = {}, SP_LIST = [];
 D.SPELLS.forEach(function(s){ SP[s[0]] = { id: s[0], name: s[1], ico: s[2], desc: s[3] }; SP_LIST.push(s[0]); });
 var T_INTRO = 7500, T_SCORES = 7500, T_GRACE = 800;
 var T_REVEAL = { qcm: 6500, tri: 9500, estim: 8500, course: 7500, reflex: 5000 };
-var GOAL_RUN = 50, FIN_GOAL = 3;
+var GOAL_RUN = 50, FIN_GOAL = 3, T_GATE_MAX = 60000, T_HOLD = 900;
 
 /* ---------- Utilitaires ---------- */
 var $app = document.getElementById('app');
@@ -222,7 +222,7 @@ function draw(kind, n, filter){
   save('cafard_used_' + kind, used.concat(out));
   return out;
 }
-function mkP(id){ return { id: id, name: '', av: 0, k: -1, score: 0, streak: 0, last: 0, cur: null, an: false, pr: 0, d: 0, ok: null, note: '', ch: -1, c: 2, shield: false, fx: [], z: 0, bet: null, fr: 0 }; }
+function mkP(id){ return { id: id, name: '', av: 0, k: -1, score: 0, streak: 0, last: 0, cur: null, an: false, pr: 0, d: 0, ok: null, note: '', ch: -1, c: 2, shield: false, fx: [], z: 0, bet: null, fr: 0, hold: 0 }; }
 
 function hostStart(){
   document.documentElement.className = 'tv';
@@ -230,7 +230,7 @@ function hostStart(){
   var old = param('new') ? null : load('cafard_host2');
   var fresh = old && old.code && (Date.now() - old.at < 3 * 3600 * 1000);
   H = { code: fresh ? old.code : newCode(), players: {}, plan: [], si: -1, ti: -1, tk: 0, phase: 'lobby', task: null, res: null, fin: null, pend: {}, log: null, logN: 0,
-        tEnd: 0, t0: 0, timer: null, tick: null, litT: null, castT: null, up: false, firstDone: false,
+        tEnd: 0, t0: 0, timer: null, tick: null, gate: null, litT: null, castT: null, up: false, firstDone: false,
         set: (fresh && old.set) || { fmt: 1, lvl: 0, dur: 15 } };
   if (fresh) {
     (old.players || []).forEach(function(q){ var p = mkP(q.id); p.name = q.name; p.av = q.av; p.k = ck(q.k); p.score = q.score || 0; p.c = q.c == null ? 2 : q.c; H.players[p.id] = p; });
@@ -239,6 +239,7 @@ function hostStart(){
   hShell();
   H.relay = new Relay(H.code, hOnMsg, function(up){ H.up = up; if (up) hCast(); });
   setInterval(hCast, 2000);
+  setInterval(hGateTick, 150);
   setInterval(function(){ if (H.phase === 'lobby') { hLive(); if (!H.talkUntil || Date.now() > H.talkUntil + 9000) say(pick(L.lobby), 'happy', false); } }, 4000);
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) { wake(); H.relay.kick(); } });
   var unlock = function(){ audioInit(); var u = $('unlock'); if (u) u.style.display = 'none'; if (mus.el && mus.el.paused) { var pr = mus.el.play(); if (pr && pr.catch) pr.catch(function(){}); } };
@@ -250,6 +251,42 @@ function hostStart(){
 function newCode(){ var a = 'ABCDEFGHJKLMNPQRSTUVWXYZ', s = ''; for (var i = 0; i < 4; i++) s += a.charAt(rnd(a.length)); return s; }
 var SPEED = Math.max(1, +param('speed') || 1); /* réglage de test : ?speed=3 raccourcit les pauses */
 function after(fn, ms){ if (H.timer) clearTimeout(H.timer); H.timer = setTimeout(function(){ H.timer = null; fn(); }, ms / SPEED); }
+/* Porte de synchronisation : la suite démarre quand tous les joueurs connectés maintiennent leur bouton en même temps. */
+function holding(p){ return Date.now() - p.hold < 1300; }
+function gate(next, minMs){
+  if (H.timer) { clearTimeout(H.timer); H.timer = null; }
+  if (param('nogate')) { after(next, minMs); return; }
+  var now = Date.now();
+  H.gate = { next: next, t0: now, minAt: now + minMs / SPEED, since: 0, sig: '', nagAt: now + 14000 };
+  hList().forEach(function(p){ p.hold = 0; });
+  hGateUI(); hCast();
+}
+function hGateFire(){
+  var G = H.gate; if (!G) return;
+  H.gate = null; hList().forEach(function(p){ p.hold = 0; });
+  hGateUI(); G.next();
+}
+function hGateTick(){
+  var G = H && H.gate; if (!G) return;
+  var now = Date.now(), ps = hList().filter(online), miss = ps.filter(function(p){ return !holding(p); });
+  if (ps.length && !miss.length && now >= G.minAt) { if (!G.since) G.since = now; } else G.since = 0;
+  var sig = ps.map(function(p){ return p.id + (holding(p) ? 1 : 0); }).join() + (G.since ? 'go' : '');
+  if (sig !== G.sig) { G.sig = sig; hGateUI(); hCast(); }
+  if ((G.since && now - G.since >= T_HOLD) || now - G.t0 > T_GATE_MAX) { hGateFire(); return; }
+  if (now > G.nagAt && now > (H.talkUntil || 0)) {
+    G.nagAt = now + 16000;
+    if (miss.length && miss.length < ps.length) sayAbout(L.gate_wait, L.gate_waitx, pick(miss), 'smug');
+    else say(pick(L.gate), 'happy', true);
+  }
+}
+function hGateUI(){
+  var el = $('gate'), G = H.gate, tr = document.querySelector('.tv-right'); if (!el) return;
+  if (!G) { el.className = ''; if (tr) tr.className = 'tv-right'; return; }
+  var on = hList().filter(online);
+  $('gateP').innerHTML = on.map(function(p){ return '<span class="gc' + (holding(p) ? ' h' : '') + '">' + av(pv(p)) + (on.length <= 5 ? esc(p.name) : '') + '</span>'; }).join('');
+  el.className = 'on' + (G.since ? ' go' : '');
+  if (tr) tr.className = 'tv-right gated';
+}
 function hSave(){
   save('cafard_host2', { code: H.code, at: Date.now(), set: H.set, plan: H.plan, si: H.si, phase: H.phase,
     players: hList().map(function(p){ return { id: p.id, name: p.name, av: p.av, k: p.k, score: p.score, c: p.c }; }) });
@@ -285,6 +322,7 @@ function castOpen(){
 function hSnap(){
   var now = Date.now(), ph = H.phase, st = stg(), res = (ph === 'reveal' || ph === 'scores' || ph === 'final');
   var s = { ph: ph, si: H.si, ns: H.plan.length, ti: H.ti, tk: H.tk, set: H.set, sp: castOpen() ? 1 : 0 };
+  if (H.gate) s.gt = H.gate.since ? 2 : 1;
   if (st) s.stg = { g: st.g, title: st.title, place: st.place, sp: st.sp, dbl: st.dbl, n: st.n };
   if (H.task && (ph === 'play' || ph === 'reveal')) { s.task = H.task.pub; s.dur = H.task.dur; s.left = Math.max(0, H.tEnd - now); }
   if (ph === 'reveal' && H.res) s.res = H.res;
@@ -295,6 +333,7 @@ function hSnap(){
     if (ph === 'play') { o.an = p.an ? 1 : 0; if (p.pr) o.pr = p.pr; if (p.fx && p.fx.length) o.fx = p.fx; }
     if (res) { o.d = p.d; o.ok = p.ok ? 1 : 0; if (p.note) o.note = p.note; }
     if (p.bet) o.bet = p.bet;
+    if (H.gate && holding(p)) o.h = 1;
     return o; });
   return s;
 }
@@ -338,7 +377,8 @@ function hOnMsg(ev, d){
   }
   if (!p) return;
   p.last = Date.now();
-  if (ev === 'ans') hOnAns(p, d);
+  if (ev === 'rdy') { p.hold = d.v ? Date.now() : 0; hGateTick(); }
+  else if (ev === 'ans') hOnAns(p, d);
   else if (ev === 'spell') hOnSpell(p, d);
   else if (ev === 'bet') { if (H.phase === 'finintro' && !isFinalist(p) && H.fin && (d.to === H.fin.a || d.to === H.fin.b) && p.bet !== d.to) { p.bet = d.to; hLive(); hCast(); } }
   else if (ev === 'set' && H.phase === 'lobby') {
@@ -394,12 +434,12 @@ function hOnAns(p, d){
 function logSpell(by, to, sp, r){
   H.log = { n: ++H.logN, by: by.id, to: to.id, sp: sp, r: r };
   var name = SP[sp].name;
-  if (r === 'up') { SFX.shield(); toast(av(pv(by)) + esc(by.name) + ' lève un Bouclier'); say(fill(L.shield_up[0], { n: by.name }), 'smug', isFam(by) ? fill(L.shield_up[0], { n: by.name }) : false); }
-  else if (r === 'shield') { SFX.shield(); toast(av(pv(to)) + 'Bouclier de ' + esc(to.name) + ' ! ' + esc(name) + ' revient sur ' + esc(by.name) + av(pv(by))); say(L.shield_hit[0], 'shock', true); }
+  if (r === 'up') { SFX.shield(); toast(av(pv(by)) + esc(by.name) + ' lève un Bouclier'); var su = fill(pick(L.shield_up), { n: by.name }); say(su, 'smug', isFam(by) ? su : false); }
+  else if (r === 'shield') { SFX.shield(); toast(av(pv(to)) + 'Bouclier de ' + esc(to.name) + ' ! ' + esc(name) + ' revient sur ' + esc(by.name) + av(pv(by))); say(pick(L.shield_hit), 'shock', true); }
   else if (r === 'ok') {
     SFX.spell(); toast(av(pv(by)) + esc(by.name) + ' jette ' + esc(name) + ' sur ' + esc(to.name) + av(pv(to)));
-    var a = fill(pick(L.spell_cast), { n: by.name }), b = fill(L.spell[sp], { m: to.name });
-    say(a + ' ' + b, 'smug', [isFam(by) ? a : L.spell_castx[0], isFam(to) ? b : null]);
+    var a = fill(pick(L.spell_cast), { n: by.name }), b = fill(pick(L.spell[sp]), { m: to.name });
+    say(a + ' ' + b, 'smug', [isFam(by) ? a : pick(L.spell_castx), isFam(to) ? b : null]);
   }
 }
 function hOnSpell(p, d){
@@ -423,7 +463,7 @@ function hOnSpell(p, d){
   hSave(); hLive(); hCast();
 }
 
-function toLobby(){ if (H.timer) clearTimeout(H.timer); H.si = -1; H.ti = -1; H.plan = []; H.task = null; H.fin = null; H.pend = {}; hList().forEach(function(p){ p.fr = 0; p.bet = null; }); confetti(false); setPhase('lobby'); say(L.again[0], 'happy', true); }
+function toLobby(){ if (H.timer) clearTimeout(H.timer); H.gate = null; hGateUI(); H.si = -1; H.ti = -1; H.plan = []; H.task = null; H.fin = null; H.pend = {}; hList().forEach(function(p){ p.fr = 0; p.bet = null; }); confetti(false); setPhase('lobby'); say(L.again[0], 'happy', true); }
 
 function startGame(){
   if (!hList().length) return;
@@ -439,7 +479,7 @@ function startGame(){
     else if (s.g === 'estim') s.items = draw('EST', s.n);
   });
   hList().forEach(function(p){ p.score = 0; p.streak = 0; p.d = 0; p.ok = null; p.ch = -1; p.cur = null; p.an = false; p.pr = 0; p.note = ''; p.c = 2; p.shield = false; p.fx = []; p.bet = null; p.fr = 0; });
-  H.si = -1; H.ti = -1; H.task = null; H.fin = null; H.pend = {}; H.res = null; confetti(false);
+  H.si = -1; H.ti = -1; H.task = null; H.fin = null; H.pend = {}; H.res = null; H.gate = null; hGateUI(); confetti(false);
   setPhase('intro');
   say(pick(L.intro), 'happy', true);
   after(nextStage, T_INTRO);
@@ -451,8 +491,10 @@ function nextStage(){
   if (!st || (st.g === 'final' && hList().length < 2)) { finish(); return; }
   setPhase('map'); SFX.map();
   var key = (st.g === 'qcm' && st.sp) ? 'qcmsp' : st.g, txt = L.rules[key];
-  say(txt, 'happy', true);
-  after(st.g === 'final' ? finalIntro : nextTurn, talkMs(txt) + 1200);
+  if (st.g === 'final') { say(txt, 'happy', true); after(finalIntro, talkMs(txt) + 1200); return; }
+  var gl = pick(L.gate);
+  say(txt, 'happy', H.si === 0 ? [txt, gl] : true);
+  gate(nextTurn, 3500);
 }
 function nextTurn(){
   var st = stg();
@@ -464,9 +506,11 @@ function endStage(){
   var r = hRanked(), half = Math.ceil(r.length / 2), nx = H.plan[H.si + 1];
   r.forEach(function(p, i){ p.c = Math.min(5, p.c + 1 + (r.length > 1 && i >= half ? 1 : 0)); });
   setPhase('scores');
-  if (nx && nx.sp && nx.g === 'qcm') say(L.charges[0], 'smug', true);
-  else if (r.length > 1 && r[0].score === r[1].score) say(L.tie[0], 'smug', true);
-  else if (r.length) { var ll = fill(pick(L.lead), { n: r[0].name }); say(ll + ' ' + fmt(r[0].score) + ' points.', 'smug', isFam(r[0]) ? ll : L.leadx[0]); }
+  var lastP = r[r.length - 1];
+  if (nx && nx.sp && nx.g === 'qcm') say(pick(L.charges), 'smug', true);
+  else if (r.length > 1 && r[0].score === r[1].score) say(pick(L.tie), 'smug', true);
+  else if (r.length > 2 && isFam(lastP) && H.si % 2 === 1) sayAbout(L.lastp, null, lastP, 'smug');
+  else if (r.length) { var ll = fill(pick(L.lead), { n: r[0].name }); say(ll + ' ' + fmt(r[0].score) + ' points.', 'smug', isFam(r[0]) ? ll : pick(L.leadx)); }
   after(nextStage, T_SCORES);
 }
 
@@ -594,7 +638,7 @@ function endTask(){
     pre = { txt: 'Réponse ' + LETTERS[t.ok] + ' : ' + t.pub.c[t.ok] + '.', vox: L.ans[t.ok] };
     if (nOk) SFX.reveal(); else SFX.fail();
     if (isFin) {
-      if (!best) say(pre.txt + ' ' + L.fin_none[0], 'shock', [pre.vox, L.fin_none[0]]);
+      if (!best) { var fn = pick(L.fin_none); say(pre.txt + ' ' + fn, 'shock', [pre.vox, fn]); }
       else {
         var sc = best.id === H.fin.a ? H.fin.sa : H.fin.sb;
         if (sc === FIN_GOAL - 1) sayAbout(L.fin_match, L.fin_pointx, best, 'shock', pre); else sayAbout(L.fin_point, L.fin_pointx, best, 'happy', pre);
@@ -604,16 +648,23 @@ function endTask(){
       var quip = pick(!nAns ? L.silent : (!nOk ? L.none : L.allok));
       say(pre.txt + ' ' + quip, nOk ? 'smug' : 'shock', [pre.vox, quip]);
     }
-    else sayAbout(L.fast, L.fastx, best, 'happy', pre);
+    else {
+      var hot = ps.filter(function(p){ return p.ok && p.streak === 3; })[0];
+      if (nOk === 1 && ps.length > 2) sayAbout(L.lone, L.lonex, best, 'shock', pre);
+      else if (hot) sayAbout(L.streak, L.streakx, hot, 'shock', pre);
+      else sayAbout(L.fast, L.fastx, best, 'happy', pre);
+    }
   } else {
     if (best) SFX.reveal(); else SFX.fail();
-    if (g === 'tri') { if (best && best.cur && best.cur.ok >= 7) sayAbout(L.tri_win, L.leadx, best, 'happy'); else say(L.tri_bad[0], 'shock', true); }
-    else if (g === 'estim') { if (!best) say(L.est_none[0], 'shock', true); else if (best.cur.v === t.v) sayAbout(L.est_exact, L.fastx, best, 'shock'); else sayAbout(L.est_win, L.fastx, best, 'happy'); }
+    if (g === 'tri') { if (best && best.cur && best.cur.ok >= 7) sayAbout(L.tri_win, L.leadx, best, 'happy'); else say(pick(L.tri_bad), 'shock', true); }
+    else if (g === 'estim') { if (!best) say(pick(L.est_none), 'shock', true); else if (best.cur.v === t.v) sayAbout(L.est_exact, L.fastx, best, 'shock'); else sayAbout(L.est_win, L.fastx, best, 'happy'); }
     else if (g === 'course') { if (best) sayAbout(L.course_win, L.fastx, best, 'happy'); else say(L.reflex_bad[1], 'shock', true); }
-    else { if (best) sayAbout(L.reflex_win, L.fastx, best, 'smug'); else say(pick(L.reflex_bad), 'shock', true); }
+    else { if (best) sayAbout(L.reflex_win, L.fastx, best, 'smug'); else say(pick([L.reflex_bad[0], L.reflex_bad[2]]), 'shock', true); }
   }
   var wait = (T_REVEAL[g] || 6500) + (isFin ? 1500 : 0);
-  after(isFin ? (finOver() ? finish : startTask) : nextTurn, wait);
+  if (isFin) { if (finOver()) after(finish, wait); else gate(startTask, 3500); }
+  else if (H.ti >= st.n - 1) after(nextTurn, wait);
+  else gate(nextTurn, 3500);
 }
 
 function finalIntro(){
@@ -626,7 +677,7 @@ function finalIntro(){
   setPhase('finintro');
   var a = on[0], b = on[1], t = fill(L.fin_intro[0], { n: a.name, m: b.name });
   say(t, 'shock', (isFam(a) && isFam(b)) ? t : L.fin_introx[0]);
-  after(startTask, hList().length > 2 ? 15000 : 7000);
+  gate(startTask, 4000);
 }
 
 function finish(){
@@ -634,8 +685,16 @@ function finish(){
     var F = H.fin, pa = H.players[F.a], pb = H.players[F.b];
     var w = F.sa > F.sb ? pa : (F.sb > F.sa ? pb : (pa.score >= pb.score ? pa : pb)), l = w === pa ? pb : pa;
     w.fr = 1; l.fr = 2;
+    var top = 0, up = function(x){ return Math.ceil(x / 100) * 100; };
     hList().forEach(function(p){ p.note = ''; p.d = 0; });
-    hList().forEach(function(p){ if (p.bet && p.bet === w.id) { p.score += 500; p.note = 'Pari gagné : +500'; p.d = 500; } });
+    hList().forEach(function(p){
+      if (isFinalist(p)) return;
+      if (p.bet && p.bet === w.id) { p.score += 500; p.note = 'Pari gagné : +500'; p.d = 500; }
+      if (p.score > top) top = p.score;
+    });
+    /* Le vainqueur de la finale est champion, le perdant deuxième : les primes garantissent que les points le reflètent. */
+    l.d = Math.max(600, up(top + 100 - l.score)); l.score += l.d; l.note = 'Prime de finaliste : +' + fmt(l.d);
+    w.d = Math.max(1500, up(l.score + 100 - w.score)); w.score += w.d; w.note = 'Prime de champion : +' + fmt(w.d);
   }
   var r = hRanked();
   setPhase('final');
@@ -669,10 +728,12 @@ function hShell(){
     '<div class="tv-right"><div class="top"><div class="logo">LE GRAND QUIZ DU CAFARD</div><div class="top-r"><span class="qc" id="qc"></span>Salle<b>' + H.code + '</b></div></div>' +
     '<div class="stage" id="stage"></div></div>' +
     '<div class="ctl"><button id="bSnd">Bruitages : oui</button><button id="bVox">Voix : oui</button><button id="bMus">Musique : oui</button><button id="bNew">Nouvelle salle</button></div><div id="toast"></div><div id="confetti"></div>' +
-    '<div id="unlock" style="display:none;position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:9;background:#ffd166;color:#1a1433;font-weight:bold;font-size:1.5rem;padding:.7rem 1.4rem;border-radius:.8rem;cursor:pointer">Son bloqué par le navigateur : cliquez sur cette page (ou touche OK) pour l\'activer</div></div>';
+    '<div id="gate"><i class="fill"></i><div class="gt">Maintenez tous le bouton PRÊT</div><div class="gp" id="gateP"></div></div>' +
+    '<div id="unlock" style="display:none;position:fixed;left:50%;top:4.4rem;transform:translateX(-50%);z-index:9;white-space:nowrap;background:#ffd166;color:#1a1433;font-weight:bold;font-size:1.5rem;padding:.7rem 1.4rem;border-radius:.8rem;cursor:pointer">Son bloqué par le navigateur : cliquez sur cette page (ou touche OK) pour l\'activer</div></div>';
   $('bSnd').onclick = function(){ soundOn = !soundOn; this.textContent = 'Bruitages : ' + (soundOn ? 'oui' : 'non'); audioInit(); };
   $('bVox').onclick = function(){ voiceOn = !voiceOn; this.textContent = 'Voix : ' + (voiceOn ? 'oui' : 'non'); if (!voiceOn) stopVoice(); };
   $('bMus').onclick = function(){ musicOn = !musicOn; this.textContent = 'Musique : ' + (musicOn ? 'oui' : 'non'); hMusic(); };
+  $('gate').onclick = hGateFire;
   $('bNew').onclick = function(){ try { localStorage.removeItem('cafard_host2'); } catch (e) {} location.href = location.pathname + '?tv&new'; };
 }
 function joinUrl(){ return location.origin + location.pathname; }
@@ -807,7 +868,7 @@ function hStage(){
   }
   else if (ph === 'final') {
     var r = hRanked(), pod = function(p, k){
-      return p ? '<div class="pod p' + k + '">' + av(pv(p)) + '<div class="nm">' + esc(p.name) + '</div><div class="sc">' + fmt(p.score) + ' pts</div><div class="blk">' + k + '</div></div>' : '';
+      return p ? '<div class="pod p' + k + '">' + av(pv(p)) + '<div class="nm">' + esc(p.name) + '</div><div class="sc">' + fmt(p.score) + ' pts</div>' + (p.fr && p.note ? '<div class="pn">' + esc(p.note) + '</div>' : '') + '<div class="blk">' + k + '</div></div>' : '';
     };
     st.innerHTML = '<div class="final"><div class="sh">Podium final</div><div class="podium">' + pod(r[1], 2) + pod(r[0], 1) + pod(r[2], 3) + '</div>' +
       '<div class="rest">' + scoreRows(r.slice(3), true) + '</div></div>';
@@ -894,12 +955,40 @@ function pForm(){
 }
 function pJoin(){
   P.me.room = P.room; save('cafard_me', P.me);
-  P.joined = true; P.joinAt = Date.now(); wake();
+  P.joined = true; P.joinAt = Date.now(); wake(); pHoldInit();
   P.relay = new Relay(P.room, pOnMsg, function(up){ P.up = up; if (up) pHi(); pRender(); });
   setInterval(pHi, 3000);
   setInterval(pTick, 400);
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) { wake(); P.relay.kick(); pHi(); } });
   pRender();
+}
+function pHoldInit(){
+  var hb = document.createElement('div'); hb.id = 'holdbar';
+  hb.innerHTML = '<i></i><b id="holdT"></b><span id="holdS"></span>';
+  document.body.appendChild(hb);
+  var set = function(v){ if (P.hold === v) return; P.hold = v; if (P.relay) pSend('rdy', { v: v ? 1 : 0 }); if (v) buzz(25); pHoldUI(); };
+  if (window.PointerEvent) {
+    hb.addEventListener('pointerdown', function(e){ e.preventDefault(); P.holdId = e.pointerId; set(true); });
+    var upP = function(e){ if (P.hold && e.pointerId === P.holdId) set(false); };
+    window.addEventListener('pointerup', upP); window.addEventListener('pointercancel', upP);
+  } else {
+    hb.addEventListener('touchstart', function(e){ e.preventDefault(); set(true); });
+    hb.addEventListener('touchend', function(){ set(false); }); hb.addEventListener('touchcancel', function(){ set(false); });
+    hb.addEventListener('mousedown', function(){ set(true); }); window.addEventListener('mouseup', function(){ set(false); });
+  }
+  hb.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  setInterval(function(){ if (P.hold && P.S && P.S.gt) pSend('rdy', { v: 1 }); }, 350);
+}
+function pHoldUI(){
+  var hb = $('holdbar'), S = P.S; if (!hb) return;
+  var show = !!(S && S.gt && Date.now() - P.lastState < 7000);
+  hb.style.display = show ? 'block' : 'none';
+  document.body.className = show ? 'hashold' : '';
+  if (!show) { P.hold = false; return; }
+  var wait = S.P.filter(function(p){ return p.on && !p.h && p.id !== P.me.id; }).map(function(p){ return p.n; });
+  hb.className = (P.hold ? 'on' : '') + (S.gt === 2 && P.hold ? ' go' : '');
+  $('holdT').textContent = !P.hold ? 'MAINTIENS ICI quand tu es prêt' : (S.gt === 2 ? 'C\'est parti !' : (wait.length ? 'Ne lâche pas…' : 'Tout le monde est prêt…'));
+  $('holdS').textContent = !P.hold ? 'La suite démarre quand tout le monde appuie en même temps' : (wait.length ? 'On attend : ' + wait.join(', ') : '');
 }
 function pHi(){ if (P.relay) P.relay.send('hi', { id: P.me.id, n: P.me.n, a: P.me.a, k: P.me.k }); }
 function pSend(ev, extra){ var d = extra || {}; d.id = P.me.id; return P.relay.send(ev, d); }
@@ -1053,6 +1142,7 @@ function pHit(){ return P.hit ? '<div class="hit">' + esc(P.hit) + '</div>' : ''
 function pRender(){
   if (!P.joined) return;
   var S = P.S, m = pMe(), stale = !S || Date.now() - P.lastState > 7000, key, h, T, g, el;
+  pHoldUI();
   var net = P.up ? '' : '<div class="net">Connexion en cours…</div>';
   var spk = S && S.sp && m ? 'sp' + m.c + (m.sh ? 's' : '') + (P.sel || '') + (P.cast ? 'c' : '') + P.msg + S.P.length : '';
   if (stale && !S && Date.now() - P.joinAt < 5000) {

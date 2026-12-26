@@ -108,7 +108,7 @@ html.tv body{overflow:hidden}
 .top-r b{color:#fff;letter-spacing:.3rem;background:#3a2f73;padding:.2rem .8rem;border-radius:.6rem;margin-left:.5rem}
 .top-r .qc{margin-right:1rem;font-weight:bold;color:#fff}
 .stage{flex:1;display:flex;flex-direction:column;min-height:0}
-.ctl{position:fixed;left:.6rem;top:.5rem;opacity:.5;z-index:6;width:24%;display:flex;flex-wrap:wrap}
+.ctl{position:fixed;left:3.5vw;top:2.5vh;opacity:.5;z-index:6;width:24%;display:flex;flex-wrap:wrap}
 .ctl button{background:#3a2f73;font-size:.8rem;padding:.25rem .55rem;border-radius:.5rem;margin:0 .3rem .3rem 0}
 
 .lobby{flex:1;display:flex;flex-direction:column}
@@ -291,6 +291,35 @@ html.tv body{overflow:hidden}
 .finq .qtext{min-height:5.2rem;font-size:2.7rem}
 .finq .tile{min-height:7.6rem}
 .finq .timer{margin:.4rem 0 .8rem}
+
+/* Synchronisation : bouton à maintenir (téléphone) et bandeau (TV) */
+#holdbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:16px 12px 20px;text-align:center;background:#ffd166;color:#14102a;border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.6);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;cursor:pointer;overflow:hidden}
+#holdbar b{display:block;font-size:20px}
+#holdbar span{display:block;font-size:13px;margin-top:4px;opacity:.85;min-height:17px}
+#holdbar.on{background:#2a9d55;color:#fff}
+#holdbar i{position:absolute;left:0;top:0;height:7px;width:0;background:#fff}
+#holdbar.go i{width:100%;transition:width .9s linear}
+body.hashold .ph{padding-bottom:130px}
+#gate{display:none;position:fixed;left:28.5%;right:3vw;bottom:2.2vh;z-index:5;align-items:center;background:#14102a;border:.2rem solid #ffd166;border-radius:1.2rem;padding:.35rem 1.1rem .5rem;overflow:hidden;cursor:pointer}
+#gate.on{display:flex}
+#gate.go{border-color:#5be08a}
+#gate .gt{font-size:1.35rem;font-weight:bold;color:#ffd166;margin-right:1rem;white-space:nowrap}
+#gate.go .gt{color:#5be08a}
+#gate .gp{display:flex;flex:1;justify-content:flex-end;overflow:hidden}
+#gate .gc{display:flex;align-items:center;margin:.1rem .45rem;font-size:1.15rem;font-weight:bold;opacity:.4;white-space:nowrap}
+#gate .gc.h{opacity:1}
+#gate .gc .av{width:2.4rem;height:2.4rem;line-height:2.4rem;font-size:1.2rem;margin-right:.4rem;border:.2rem solid transparent}
+#gate .gc.h .av{border-color:#5be08a;box-shadow:0 0 .8rem #5be08a}
+#gate i.fill{position:absolute;left:0;bottom:0;height:.45rem;width:0;background:#5be08a}
+#gate.go i.fill{width:100%;transition:width .9s linear}
+.tv-right.gated{padding-bottom:5.4rem}
+.tv-right.gated .qtext{min-height:5.6rem;font-size:2.8rem}
+.tv-right.gated .qtext.long{font-size:2.3rem}
+.tv-right.gated .timer{display:none}
+.tv-right.gated .tile{min-height:7.2rem}
+.tv-right.gated .finq .tile{min-height:6.2rem}
+.tv-right.gated .answered{margin-top:.4rem}
+.pod .pn{font-size:1.05rem;color:#cfc9ec;margin:-.3rem 0 .4rem}
 </style>
 </head>
 <body>

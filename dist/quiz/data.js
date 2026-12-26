@@ -239,7 +239,214 @@ Q: [
 ["Culture G",2,"Combien de mois de l'année comptent 31 jours ?","7","5","6","8"],
 ["Culture G",1,"Quel jour fête-t-on Halloween ?","Le 31 octobre","Le 1er novembre","Le 31 décembre","Le 13 octobre"],
 ["Culture G",2,"Dans quel pays fête-t-on Thanksgiving, en novembre, autour d'une dinde ?","Les États-Unis","Le Royaume-Uni","L'Australie","L'Irlande"],
-["Culture G",1,"Comment dit-on « chat » en anglais ?","Cat","Dog","Cow","Rat"]
+["Culture G",1,"Comment dit-on « chat » en anglais ?","Cat","Dog","Cow","Rat"],
+["Animaux",1,"Quel est le plus grand singe du monde ?","Le gorille","L'orang-outan","Le chimpanzé","Le babouin"],
+["Animaux",1,"Combien de bosses a un dromadaire ?","1","2","3","0"],
+["Animaux",2,"Quel oiseau est capable de voler en arrière ?","Le colibri","L'hirondelle","Le martin-pêcheur","Le moineau"],
+["Animaux",1,"Comment s'appelle la femelle du cheval ?","La jument","La biche","La brebis","La génisse"],
+["Animaux",2,"Quel est le plus gros poisson du monde ?","Le requin-baleine","Le grand requin blanc","Le thon rouge","L'espadon"],
+["Animaux",1,"Quel marsupial australien se nourrit presque uniquement de feuilles d'eucalyptus ?","Le koala","Le wombat","Le kangourou","Le diable de Tasmanie"],
+["Animaux",2,"Quel oiseau est l'animal le plus rapide du monde quand il plonge en piqué ?","Le faucon pèlerin","L'aigle royal","Le martinet","L'albatros"],
+["Animaux",1,"Comment appelle-t-on un groupe de loups ?","Une meute","Un troupeau","Un essaim","Un banc"],
+["Animaux",2,"De quelle couleur est le sang de la pieuvre ?","Bleu","Rouge","Vert","Transparent"],
+["Animaux",1,"Quel est le cri du cheval ?","Il hennit","Il brait","Il beugle","Il bêle"],
+["Animaux",2,"Quel serpent est le plus long du monde ?","Le python réticulé","L'anaconda","Le cobra royal","Le boa constricteur"],
+["Animaux",1,"Quel animal construit des barrages sur les rivières ?","Le castor","La loutre","Le ragondin","Le blaireau"],
+["Animaux",2,"Combien d'yeux ont la plupart des araignées ?","8","2","4","6"],
+["Animaux",2,"Quel grand félin vit en groupe, dans une troupe ?","Le lion","Le tigre","Le léopard","Le jaguar"],
+["Animaux",2,"Quel animal est le plus proche cousin de l'être humain ?","Le chimpanzé","Le gorille","L'orang-outan","Le macaque"],
+["Animaux",2,"Quel mammifère marin est surnommé « la licorne des mers » ?","Le narval","Le béluga","Le dugong","Le morse"],
+["Animaux",1,"Quel animal préhistorique ressemblait à un éléphant couvert de poils ?","Le mammouth","Le diplodocus","Le tigre à dents de sabre","L'aurochs"],
+["Animaux",1,"Quel animal a des rayures noires et blanches et ressemble à un cheval ?","Le zèbre","L'okapi","Le tapir","L'antilope"],
+["Spécial cafard",1,"À quel moment les cafards sont-ils les plus actifs ?","La nuit","Le matin","À midi","L'après-midi"],
+["Spécial cafard",2,"À quelle vitesse peut courir un cafard ?","Environ 5 km/h","Environ 0,5 km/h","Environ 20 km/h","Environ 50 km/h"],
+["Spécial cafard",2,"Combien de temps un cafard peut-il retenir sa respiration ?","Environ 40 minutes","Environ 10 secondes","Environ 2 minutes","Environ 5 heures"],
+["Spécial cafard",1,"Que mange un cafard ?","Presque tout","Seulement du bois","Seulement des feuilles","Seulement du sucre"],
+["Géographie",1,"Quelle est la capitale de l'Allemagne ?","Berlin","Munich","Francfort","Hambourg"],
+["Géographie",1,"Quelle est la capitale du Portugal ?","Lisbonne","Porto","Madrid","Faro"],
+["Géographie",1,"Quelle est la capitale de la Chine ?","Pékin","Shanghai","Hong Kong","Canton"],
+["Géographie",1,"Quelle est la capitale de l'Égypte ?","Le Caire","Alexandrie","Louxor","Tunis"],
+["Géographie",2,"Quelle est la capitale de la Suisse ?","Berne","Genève","Zurich","Lausanne"],
+["Géographie",2,"Quelle est la capitale de la Nouvelle-Zélande ?","Wellington","Auckland","Sydney","Christchurch"],
+["Géographie",2,"Quelle est la capitale du Maroc ?","Rabat","Casablanca","Marrakech","Fès"],
+["Géographie",2,"Quelle est la capitale de l'Inde ?","New Delhi","Bombay","Calcutta","Bangalore"],
+["Géographie",1,"Quelle est la capitale de la Corée du Sud ?","Séoul","Pyongyang","Busan","Tokyo"],
+["Géographie",2,"Quelle est la capitale du Sénégal ?","Dakar","Abidjan","Bamako","Conakry"],
+["Géographie",1,"Quelle est la capitale de la Russie ?","Moscou","Saint-Pétersbourg","Kiev","Minsk"],
+["Géographie",2,"Quel est le plus long fleuve d'Europe ?","La Volga","Le Danube","Le Rhin","La Loire"],
+["Géographie",1,"Dans quel pays se trouve la ville de Rio de Janeiro ?","Le Brésil","L'Argentine","Le Mexique","Le Portugal"],
+["Géographie",1,"Quel pays est aussi un continent à lui tout seul ?","L'Australie","Le Groenland","Le Brésil","L'Islande"],
+["Géographie",1,"Dans quelle ville se trouve la statue de la Liberté ?","New York","Washington","Boston","Los Angeles"],
+["Géographie",2,"Quel est le plus grand lac d'Afrique ?","Le lac Victoria","Le lac Tanganyika","Le lac Tchad","Le lac Malawi"],
+["Géographie",1,"Dans quel pays se trouve la tour de Pise ?","L'Italie","L'Espagne","La Grèce","La France"],
+["Géographie",1,"Quelle est la plus grande forêt tropicale du monde ?","L'Amazonie","La forêt du Congo","La taïga","La forêt de Bornéo"],
+["Géographie",1,"Quelle ville italienne est célèbre pour ses canaux et ses gondoles ?","Venise","Florence","Naples","Milan"],
+["Géographie",1,"Dans quel pays se trouve le mont Fuji ?","Le Japon","La Chine","Le Népal","La Corée du Sud"],
+["Géographie",2,"Quel canal relie l'océan Atlantique à l'océan Pacifique ?","Le canal de Panama","Le canal de Suez","Le canal de Corinthe","Le canal du Midi"],
+["Géographie",2,"Quel pays a pour capitale Nairobi ?","Le Kenya","La Tanzanie","L'Éthiopie","L'Ouganda"],
+["Géographie",2,"Les chutes du Niagara se trouvent à la frontière entre les États-Unis et quel pays ?","Le Canada","Le Mexique","Cuba","Le Groenland"],
+["Géographie",2,"Quelle est la plus grande ville de Turquie ?","Istanbul","Ankara","Izmir","Antalya"],
+["Géographie",2,"Quel désert s'étend sur le nord de la Chine et la Mongolie ?","Le désert de Gobi","Le Kalahari","L'Atacama","Le Namib"],
+["Géographie",2,"Dans quel pays peut-on visiter les temples d'Angkor ?","Le Cambodge","La Thaïlande","Le Vietnam","Le Laos"],
+["Géographie",1,"Quelle île française est surnommée « l'île de Beauté » ?","La Corse","La Réunion","La Martinique","L'île de Ré"],
+["Géographie",1,"Quel pays est surnommé « l'Hexagone » ?","La France","L'Espagne","La Pologne","L'Allemagne"],
+["Géographie",2,"Quel est le plus petit continent ?","L'Océanie","L'Europe","L'Antarctique","L'Amérique du Sud"],
+["Géographie",2,"Dans quel pays se trouve la ville de Dubaï ?","Les Émirats arabes unis","Le Qatar","L'Arabie saoudite","Oman"],
+["Géographie",1,"Quel pays est célèbre pour ses tulipes et ses moulins à vent ?","Les Pays-Bas","La Belgique","Le Danemark","La Suisse"],
+["Histoire",2,"Quel pharaon est célèbre pour son tombeau rempli de trésors, découvert en 1922 ?","Toutânkhamon","Ramsès II","Khéops","Akhenaton"],
+["Histoire",2,"Qui a inventé l'imprimerie à caractères mobiles en Europe ?","Gutenberg","Léonard de Vinci","Galilée","Copernic"],
+["Histoire",1,"Quelle héroïne française a été brûlée à Rouen en 1431 ?","Jeanne d'Arc","Marie-Antoinette","Aliénor d'Aquitaine","Catherine de Médicis"],
+["Histoire",2,"Quel général romain a donné son nom au mois de juillet ?","Jules César","Auguste","Néron","Marc Aurèle"],
+["Histoire",1,"Quel chef gaulois a été vaincu à Alésia ?","Vercingétorix","Astérix","Clovis","Charlemagne"],
+["Histoire",2,"Quel roi de France a été guillotiné en 1793 ?","Louis XVI","Louis XIV","Louis XV","Charles X"],
+["Histoire",1,"Quel pays a offert la statue de la Liberté aux États-Unis ?","La France","Le Royaume-Uni","L'Italie","L'Espagne"],
+["Histoire",2,"Qui a été la première femme à traverser l'Atlantique seule en avion ?","Amelia Earhart","Marie Curie","Valentina Terechkova","Hélène Boucher"],
+["Histoire",2,"Qui a prononcé le discours « I have a dream » ?","Martin Luther King","Nelson Mandela","John F. Kennedy","Barack Obama"],
+["Histoire",2,"Quel navigateur italien a donné son prénom à l'Amérique ?","Amerigo Vespucci","Christophe Colomb","Magellan","Marco Polo"],
+["Histoire",2,"Quelle était la capitale de l'Empire inca ?","Cuzco","Lima","Quito","Bogota"],
+["Histoire",2,"En quelle année a eu lieu le Débarquement en Normandie ?","1944","1940","1942","1945"],
+["Histoire",1,"Quel inventeur américain est célèbre pour l'ampoule électrique ?","Thomas Edison","Graham Bell","Benjamin Franklin","Henry Ford"],
+["Histoire",2,"Qui a été la première femme à aller dans l'espace, en 1963 ?","Valentina Terechkova","Sally Ride","Claudie Haigneré","Amelia Earhart"],
+["Histoire",2,"Comment s'appelait le navire amiral de Christophe Colomb en 1492 ?","La Santa María","Le Mayflower","La Victoria","Le Bounty"],
+["Histoire",2,"Qui a déposé le brevet du téléphone en 1876 ?","Graham Bell","Thomas Edison","Nikola Tesla","Guglielmo Marconi"],
+["Histoire",1,"Dans quel pays est née la démocratie, dans l'Antiquité ?","La Grèce","L'Italie","L'Égypte","La Perse"],
+["Histoire",2,"Quels frères ont réussi le premier vol en avion à moteur, en 1903 ?","Les frères Wright","Les frères Lumière","Les frères Montgolfier","Les frères Grimm"],
+["Histoire",2,"Quels frères français ont inventé le cinématographe ?","Les frères Lumière","Les frères Montgolfier","Les frères Wright","Les frères Michelin"],
+["Histoire",2,"Quelle ville a été ensevelie par l'éruption du Vésuve en l'an 79 ?","Pompéi","Rome","Athènes","Carthage"],
+["Sciences",1,"Quelle planète est célèbre pour ses grands anneaux ?","Saturne","Jupiter","Neptune","Vénus"],
+["Sciences",2,"Quelle est la planète la plus chaude du système solaire ?","Vénus","Mercure","Mars","Jupiter"],
+["Sciences",2,"Comment appelle-t-on un scientifique qui étudie les fossiles ?","Un paléontologue","Un archéologue","Un géologue","Un zoologue"],
+["Sciences",1,"Quels organes nous permettent de respirer ?","Les poumons","Les reins","Le foie","L'estomac"],
+["Sciences",2,"Quel est le gaz le plus abondant dans l'air que nous respirons ?","L'azote","L'oxygène","Le dioxyde de carbone","L'hydrogène"],
+["Sciences",1,"Quelle force nous retient au sol ?","La gravité","Le magnétisme","L'électricité","Le frottement"],
+["Sciences",1,"Quel instrument sert à observer les étoiles ?","Le télescope","Le microscope","Le périscope","Le stéthoscope"],
+["Sciences",1,"Dans quel état est l'eau quand elle devient de la glace ?","Solide","Liquide","Gazeux","Plasma"],
+["Sciences",2,"Quel est l'os le plus long du corps humain ?","Le fémur","Le tibia","L'humérus","Le radius"],
+["Sciences",2,"Quelle est l'unité de mesure de la tension électrique ?","Le volt","Le watt","L'ampère","Le newton"],
+["Sciences",2,"Quel astronome polonais a affirmé que la Terre tourne autour du Soleil ?","Copernic","Galilée","Kepler","Newton"],
+["Sciences",2,"Qui a mis au point le vaccin contre la rage ?","Louis Pasteur","Marie Curie","Alexander Fleming","Robert Koch"],
+["Sciences",2,"Quel est le symbole chimique du fer ?","Fe","F","Fr","Ir"],
+["Sciences",1,"Quelle planète est surnommée la planète bleue ?","La Terre","Neptune","Uranus","Vénus"],
+["Sciences",1,"Combien de temps la Terre met-elle pour faire un tour sur elle-même ?","24 heures","12 heures","7 jours","365 jours"],
+["Sciences",1,"Combien de temps la Terre met-elle pour faire le tour du Soleil ?","Environ 365 jours","Environ 30 jours","24 heures","Environ 10 ans"],
+["Sciences",1,"Comment s'appelle la roche en fusion qui sort d'un volcan ?","La lave","Le granit","L'argile","Le calcaire"],
+["Sciences",2,"Dans quelle partie de la plante se fait surtout la photosynthèse ?","Les feuilles","Les racines","Les graines","Les pétales"],
+["Sciences",1,"Quel appareil mesure la température ?","Le thermomètre","Le baromètre","Le chronomètre","L'altimètre"],
+["Sciences",2,"Quelle est la plus petite unité du vivant ?","La cellule","L'atome","La molécule","Le tissu"],
+["Sciences",2,"Quel groupe sanguin est appelé « donneur universel » ?","O négatif","AB positif","A positif","B négatif"],
+["Sciences",2,"Quelle étoile est la plus proche de la Terre ?","Le Soleil","L'étoile Polaire","Sirius","Proxima du Centaure"],
+["Écrans",1,"Dans « La Reine des neiges », comment s'appelle la sœur d'Anna ?","Elsa","Ariel","Belle","Aurore"],
+["Écrans",1,"Comment s'appelle le rat cuisinier de « Ratatouille » ?","Rémy","Émile","Alfredo","Gusteau"],
+["Écrans",1,"Dans « Le Monde de Nemo », comment s'appelle le poisson bleu qui perd la mémoire ?","Dory","Marin","Bubulle","Polochon"],
+["Écrans",1,"Quel super-héros milliardaire protège Gotham City ?","Batman","Superman","Iron Man","Flash"],
+["Écrans",1,"Quel super-héros porte une armure rouge et or ?","Iron Man","Captain America","Thor","Hulk"],
+["Écrans",1,"Quelle princesse Mario doit-il sans cesse délivrer de Bowser ?","Peach","Zelda","Raiponce","Jasmine"],
+["Écrans",1,"Comment s'appelle le frère de Mario ?","Luigi","Wario","Yoshi","Toad"],
+["Écrans",1,"Dans quel film un vieux monsieur fait-il s'envoler sa maison avec des ballons ?","Là-haut","Coco","Vice-versa","Wall-E"],
+["Écrans",2,"Dans « Vice-versa », quelle émotion est de couleur bleue ?","Tristesse","Joie","Colère","Peur"],
+["Écrans",1,"Dans « Star Wars », de quelle couleur est le sabre laser de Dark Vador ?","Rouge","Bleu","Vert","Violet"],
+["Écrans",1,"Comment s'appelle le petit maître Jedi vert de « Star Wars » ?","Yoda","Chewbacca","R2-D2","Jabba"],
+["Écrans",1,"Dans « Harry Potter », quel sport se joue sur des balais ?","Le quidditch","Le polo","Le cricket","Le hockey"],
+["Écrans",1,"Dans « Harry Potter », comment s'appelle l'école des sorciers ?","Poudlard","Beauxbâtons","Durmstrang","Narnia"],
+["Écrans",1,"Quel jeu vidéo consiste à empiler des blocs qui tombent ?","Tetris","Pac-Man","Pong","Snake"],
+["Écrans",1,"Quel personnage jaune avale des pastilles en fuyant des fantômes ?","Pac-Man","Kirby","Bomberman","Rayman"],
+["Écrans",1,"Dans « Shrek », quel animal est le meilleur ami bavard de l'ogre ?","Un âne","Un chat","Un dragon","Un cochon"],
+["Écrans",1,"Dans le film « Avatar », de quelle couleur sont les Na'vi ?","Bleus","Verts","Rouges","Dorés"],
+["Écrans",2,"Dans « Le Roi Lion », quel animal est Pumbaa ?","Un phacochère","Un sanglier","Un hippopotame","Un suricate"],
+["Écrans",2,"Quelle série se déroule à Hawkins, face au « Monde à l'envers » ?","Stranger Things","Dark","Riverdale","Mercredi"],
+["Écrans",2,"Dans « Les Indestructibles », quel est le pouvoir de Flèche ?","La super-vitesse","L'invisibilité","La super-force","L'élasticité"],
+["Écrans",1,"Comment s'appelle le petit robot nettoyeur, héros d'un film Pixar ?","Wall-E","R2-D2","Baymax","Bender"],
+["Écrans",2,"Dans « Encanto », comment s'appelle la famille aux pouvoirs magiques ?","Les Madrigal","Les Rivera","Les Parr","Les Flores"],
+["Écrans",2,"Dans quel pays se déroule le film « Coco » ?","Le Mexique","L'Espagne","Le Brésil","Cuba"],
+["Écrans",2,"Dans les jeux « The Legend of Zelda », comment s'appelle le héros ?","Link","Zelda","Ganon","Epona"],
+["Écrans",1,"Quel dessin animé japonais a pour héros Son Goku ?","Dragon Ball","Naruto","One Piece","Pokémon"],
+["Écrans",2,"Dans « One Piece », que rêve de devenir Luffy ?","Le roi des pirates","Le meilleur dresseur","Le chef du village","Le roi des ninjas"],
+["Sport",2,"Combien de sets faut-il gagner pour remporter un match masculin à Roland-Garros ?","3","2","4","5"],
+["Sport",1,"Sur quelle surface se joue le tournoi de Roland-Garros ?","La terre battue","Le gazon","Le béton","Le parquet"],
+["Sport",1,"Dans quel sport utilise-t-on un fleuret ?","L'escrime","Le tir à l'arc","Le golf","Le polo"],
+["Sport",1,"Combien de joueurs une équipe de rugby à XV a-t-elle sur le terrain ?","15","11","13","7"],
+["Sport",1,"Dans quel sport peut-on réussir un « strike » avec une boule ?","Le bowling","La pétanque","Le billard","Le curling"],
+["Sport",2,"Quelle ville a accueilli les Jeux olympiques d'été en 2021 ?","Tokyo","Pékin","Rio de Janeiro","Londres"],
+["Sport",1,"Quel footballeur argentin a soulevé la Coupe du monde en 2022 ?","Lionel Messi","Cristiano Ronaldo","Neymar","Kylian Mbappé"],
+["Sport",1,"Quel pays a remporté la Coupe du monde de football masculine en 2022 ?","L'Argentine","La France","Le Brésil","La Croatie"],
+["Sport",2,"De quel pays vient l'équipe de rugby des All Blacks ?","La Nouvelle-Zélande","L'Australie","L'Afrique du Sud","Le pays de Galles"],
+["Sport",1,"Au basket, combien de points vaut un panier marqué de très loin ?","3","1","2","4"],
+["Sport",1,"Quel sport japonais oppose deux lutteurs très lourds dans un cercle ?","Le sumo","Le karaté","Le kendo","L'aïkido"],
+["Sport",1,"Dans quel sport monte-t-on sur un ring avec des gants ?","La boxe","La lutte","L'escrime","Le judo"],
+["Sport",1,"Quelle course cycliste se termine traditionnellement sur les Champs-Élysées ?","Le Tour de France","Le Tour d'Italie","Le Tour d'Espagne","Paris-Roubaix"],
+["Sport",2,"En natation, quelle nage est la plus rapide ?","Le crawl","Le papillon","La brasse","Le dos crawlé"],
+["Sport",2,"Au handball, combien de joueurs une équipe a-t-elle sur le terrain ?","7","5","6","11"],
+["Sport",2,"Quel joueur de tennis espagnol a gagné 14 fois Roland-Garros ?","Rafael Nadal","Roger Federer","Novak Djokovic","Carlos Alcaraz"],
+["Sport",2,"Dans quel sport fait-on glisser une pierre sur la glace en balayant devant elle ?","Le curling","Le hockey sur glace","Le bobsleigh","Le biathlon"],
+["Sport",2,"Combien de trous compte un parcours de golf classique ?","18","9","12","24"],
+["À table",1,"Avec quel légume fait-on les frites ?","La pomme de terre","La carotte","Le navet","La courgette"],
+["À table",2,"De quel pays vient le croissant, à l'origine ?","L'Autriche","La France","L'Italie","La Belgique"],
+["À table",1,"Quel est l'ingrédient principal du pain ?","La farine","Le sucre","Le beurre","Les œufs"],
+["À table",1,"De quel pays viennent les tacos et les tortillas ?","Le Mexique","L'Espagne","Le Pérou","L'Argentine"],
+["À table",2,"Avec le lait de quel animal fabrique-t-on le roquefort ?","La brebis","La vache","La chèvre","La bufflonne"],
+["À table",2,"Quelle épice donne sa couleur jaune au curry ?","Le curcuma","Le safran","Le gingembre","La cannelle"],
+["À table",1,"Quel plat japonais est une soupe de nouilles ?","Le ramen","Le sushi","Le tempura","Le maki"],
+["À table",1,"De quel pays vient la fondue au fromage ?","La Suisse","La Belgique","L'Autriche","L'Italie"],
+["À table",1,"Quel fruit à coque trouve-t-on dans la plupart des pâtes à tartiner au chocolat ?","La noisette","L'amande","La noix","La cacahuète"],
+["À table",1,"Avec quel fruit fait-on le cidre ?","La pomme","La poire","Le raisin","La prune"],
+["À table",2,"De quel pays vient le kimchi, du chou fermenté et épicé ?","La Corée","Le Japon","La Chine","La Thaïlande"],
+["À table",1,"Quel est l'ingrédient principal d'une omelette ?","Les œufs","Le lait","La farine","Le fromage"],
+["À table",2,"Comment appelle-t-on les pâtes en forme de papillon ?","Les farfalles","Les pennes","Les fusillis","Les tagliatelles"],
+["À table",2,"De quelle ville italienne vient la pizza Margherita ?","Naples","Rome","Milan","Venise"],
+["À table",1,"Quel pays est le premier producteur de sirop d'érable ?","Le Canada","La Suède","La Russie","La Norvège"],
+["À table",1,"Quel légume vert Popeye mange-t-il pour devenir fort ?","Les épinards","Les brocolis","Les haricots verts","Les petits pois"],
+["Culture G",1,"Combien font 9 × 9 ?","81","72","91","99"],
+["Culture G",1,"Combien font 100 divisé par 4 ?","25","20","40","50"],
+["Culture G",2,"Quel chiffre romain vaut 100 ?","C","D","M","X"],
+["Culture G",1,"Combien de côtés a un pentagone ?","5","4","6","7"],
+["Culture G",1,"Comment dit-on « bonjour » en italien ?","Buongiorno","Buenos días","Guten Tag","Bom dia"],
+["Culture G",1,"Comment dit-on « merci » en allemand ?","Danke","Gracias","Grazie","Thanks"],
+["Culture G",2,"Quelle langue est la plus parlée au monde, en comptant ceux qui l'ont apprise ?","L'anglais","Le mandarin","L'espagnol","L'hindi"],
+["Culture G",2,"Combien de zéros y a-t-il dans un milliard ?","9","6","8","12"],
+["Culture G",1,"Combien d'heures y a-t-il dans deux jours ?","48","24","36","72"],
+["Culture G",1,"Quelle couleur obtient-on en mélangeant du rouge et du jaune ?","De l'orange","Du violet","Du vert","Du marron"],
+["Culture G",1,"Combien de signes compte le zodiaque ?","12","10","11","13"],
+["Culture G",1,"Combien d'années compte un siècle ?","100","10","50","1 000"],
+["Culture G",1,"Combien d'années compte un millénaire ?","1 000","100","500","10 000"],
+["Culture G",1,"Quelle entreprise a créé la console Switch ?","Nintendo","Sony","Microsoft","Sega"],
+["Culture G",1,"Quel réseau social de courtes vidéos a pour logo une note de musique ?","TikTok","Instagram","YouTube","WhatsApp"],
+["Culture G",2,"Que signifie « www » au début d'une adresse internet ?","World Wide Web","World Web Window","Wide World Wire","Web Wide Work"],
+["Culture G",1,"Quel milliardaire a cofondé Microsoft ?","Bill Gates","Steve Jobs","Elon Musk","Mark Zuckerberg"],
+["Culture G",1,"De quelle couleur est le cheval blanc d'Henri IV ?","Blanc","Noir","Gris","Marron"],
+["Culture G",1,"Quel jeu de société consiste à acheter des rues, des gares et des hôtels ?","Le Monopoly","Le Cluedo","Le Scrabble","Les petits chevaux"],
+["Culture G",2,"Que célèbrent les Japonais au printemps lors du « hanami » ?","Les cerisiers en fleurs","La récolte du riz","La pleine lune","Le Nouvel An"],
+["Culture G",1,"Combien de minutes compte un quart d'heure ?","15","10","25","30"],
+["Culture G",1,"Quel nombre vient juste après 999 ?","1 000","1 001","9 999","10 000"],
+["Culture G",2,"Combien de voyelles compte l'alphabet français ?","6","5","7","8"],
+["Culture G",1,"Combien de joueurs s'affrontent dans une partie d'échecs ?","2","1","3","4"],
+["Arts",2,"De quel instrument jouait Louis Armstrong ?","La trompette","Le saxophone","Le piano","La clarinette"],
+["Arts",1,"Combien de musiciens compte un quatuor ?","4","2","3","5"],
+["Arts",2,"Qui a sculpté « Le Penseur » ?","Auguste Rodin","Michel-Ange","Camille Claudel","Alberto Giacometti"],
+["Arts",2,"Quel peintre est célèbre pour ses montres molles ?","Salvador Dalí","Joan Miró","René Magritte","Henri Matisse"],
+["Arts",1,"Qui a écrit la fable « Le Corbeau et le Renard » ?","Jean de La Fontaine","Charles Perrault","Molière","Victor Hugo"],
+["Arts",2,"Quel auteur français a publié « Cendrillon » et « Le Petit Chaperon rouge » ?","Charles Perrault","Jean de La Fontaine","Jules Verne","Alexandre Dumas"],
+["Arts",2,"Quel auteur danois a écrit « La Petite Sirène » ?","Hans Christian Andersen","Charles Perrault","Les frères Grimm","Lewis Carroll"],
+["Arts",2,"Qui a écrit « Alice au pays des merveilles » ?","Lewis Carroll","Roald Dahl","J. M. Barrie","Charles Dickens"],
+["Arts",2,"Qui a écrit « Charlie et la chocolaterie » ?","Roald Dahl","Lewis Carroll","Astrid Lindgren","Jules Verne"],
+["Arts",1,"Sur quel instrument tape-t-on avec des baguettes dans un groupe de rock ?","La batterie","La basse","Le synthétiseur","L'harmonica"],
+["Arts",1,"De quel pays vient le reggae de Bob Marley ?","La Jamaïque","Cuba","Le Brésil","Le Sénégal"],
+["Arts",1,"Quelle danse est la reine du carnaval de Rio ?","La samba","La salsa","Le tango","La valse"],
+["Arts",1,"De quel pays vient la K-pop ?","La Corée du Sud","Le Japon","La Chine","La Thaïlande"],
+["Arts",1,"Quel groupe britannique chantait « We Will Rock You » ?","Queen","Les Rolling Stones","Les Beatles","U2"],
+["Arts",1,"Quelle chanteuse britannique a interprété « Hello » et « Rolling in the Deep » ?","Adele","Beyoncé","Rihanna","Taylor Swift"],
+["Arts",2,"Dans quelle ville se trouve le musée du Prado ?","Madrid","Barcelone","Rome","Lisbonne"],
+["Arts",1,"Quel art japonais consiste à plier du papier ?","L'origami","L'ikebana","Le manga","Le haïku"],
+["Arts",2,"Quelle romancière britannique a créé le détective Hercule Poirot ?","Agatha Christie","Jane Austen","Mary Shelley","Virginia Woolf"],
+["Arts",1,"Quel détective habite au 221B Baker Street ?","Sherlock Holmes","Hercule Poirot","Arsène Lupin","Tintin"],
+["Arts",2,"Quel gentleman cambrioleur a été créé par Maurice Leblanc ?","Arsène Lupin","Fantômas","Rouletabille","Rocambole"],
+["Arts",1,"Combien de notes compte la gamme do, ré, mi… ?","7","5","6","8"],
+["Noël",1,"Sous quelle plante s'embrasse-t-on pour le Nouvel An ?","Le gui","Le houx","Le lierre","Le sapin"],
+["Noël",1,"Quel jour fête-t-on la Saint-Sylvestre ?","Le 31 décembre","Le 24 décembre","Le 1er janvier","Le 6 janvier"],
+["Noël",1,"De quelle couleur est le nez de Rudolphe, le renne du Père Noël ?","Rouge","Vert","Bleu","Doré"],
+["Noël",1,"Quel gâteau de Noël a la forme d'un morceau de bois ?","La bûche","Le pain d'épices","La galette","Le kouglof"],
+["Noël",2,"Dans « Maman, j'ai raté l'avion », comment s'appelle le garçon oublié à la maison ?","Kevin","Buzz","Harry","Marvin"],
+["Noël",1,"Combien de cases compte un calendrier de l'Avent ?","24","12","25","31"],
+["Noël",1,"Quel personnage vert et grognon veut voler Noël ?","Le Grinch","Shrek","Hulk","Scrooge"]
 ],
 TRI: [
 ["Fruit ou légume ?","Fruit","Légume",["Pomme","Banane","Fraise","Mangue","Cerise"],["Carotte","Poireau","Épinard","Radis","Brocoli"]],
@@ -256,7 +463,18 @@ TRI: [
 ["Cordes ou vent ?","À cordes","À vent",["Violon","Harpe","Guitare","Contrebasse","Banjo"],["Flûte","Trompette","Saxophone","Clarinette","Harmonica"]],
 ["Herbivore ou carnivore ?","Herbivore","Carnivore",["Girafe","Koala","Lapin","Zèbre","Hippopotame"],["Lion","Requin blanc","Aigle","Crocodile","Loup"]],
 ["Afrique ou Amérique du Sud ?","Afrique","Amérique du Sud",["Kenya","Sénégal","Maroc","Ghana","Tanzanie"],["Pérou","Chili","Colombie","Uruguay","Bolivie"]],
-["Pair ou impair ?","Pair","Impair",["12","44","68","90","116"],["7","31","59","73","105"]]
+["Pair ou impair ?","Pair","Impair",["12","44","68","90","116"],["7","31","59","73","105"]],
+["Jeu vidéo ou film d'animation ?","Jeu vidéo","Film",["Tetris","Fortnite","Minecraft","Mario Kart","Zelda"],["Shrek","Coco","Vaiana","Ratatouille","Kung Fu Panda"]],
+["France ou Italie ?","France","Italie",["Lyon","Bordeaux","Lille","Nantes","Strasbourg"],["Turin","Naples","Florence","Bologne","Gênes"]],
+["Insecte ou pas ?","Insecte","Pas un insecte",["Fourmi","Abeille","Papillon","Coccinelle","Mouche"],["Araignée","Escargot","Scorpion","Ver de terre","Mille-pattes"]],
+["Jeux d'été ou Jeux d'hiver ?","Été","Hiver",["Natation","Judo","Aviron","Escrime","Athlétisme"],["Biathlon","Curling","Bobsleigh","Ski alpin","Patinage artistique"]],
+["Plus grand ou plus petit que la France ?","Plus grand","Plus petit",["Brésil","Inde","Canada","Algérie","Mexique"],["Italie","Japon","Allemagne","Royaume-Uni","Portugal"]],
+["Océan ou mer ?","Océan","Mer",["Atlantique","Pacifique","Indien","Arctique","Austral"],["Méditerranée","Baltique","Noire","Rouge","des Caraïbes"]],
+["Marvel ou DC ?","Marvel","DC",["Spider-Man","Iron Man","Hulk","Thor","Black Panther"],["Batman","Superman","Wonder Woman","Flash","Aquaman"]],
+["Disparu ou toujours vivant ?","Disparu","Vivant",["Mammouth","Dodo","Tyrannosaure","Diplodocus","Tigre à dents de sabre"],["Okapi","Narval","Tapir","Ornithorynque","Axolotl"]],
+["Nombre premier ou pas ?","Premier","Pas premier",["7","13","29","41","53"],["9","21","27","39","51"]],
+["Instrument de musique ou outil ?","Instrument","Outil",["Hautbois","Ukulélé","Xylophone","Banjo","Tuba"],["Rabot","Tournevis","Truelle","Scie","Clé à molette"]],
+["On y parle espagnol ou portugais ?","Espagnol","Portugais",["Mexique","Argentine","Colombie","Pérou","Cuba"],["Brésil","Portugal","Angola","Mozambique","Cap-Vert"]]
 ],
 EST: [
 ["Quelle est la hauteur de la tour Eiffel, antenne comprise ?",330,"mètres"],
@@ -280,7 +498,24 @@ EST: [
 ["Combien de mètres mesure une piscine olympique ?",50,"mètres"],
 ["Quelle est la profondeur de la fosse des Mariannes, le point le plus profond des océans ?",10935,"mètres"],
 ["Combien de minutes dure un match de football, sans les arrêts de jeu ?",90,"minutes"],
-["Combien de lunes possède la planète Mars ?",2,"lunes"]
+["Combien de lunes possède la planète Mars ?",2,"lunes"],
+["Combien de touches blanches compte un piano classique ?",52,"touches"],
+["En combien de jours la Lune fait-elle le tour de la Terre ?",27,"jours"],
+["Combien de pays compte le continent africain ?",54,"pays"],
+["Combien de dents de lait a un enfant ?",20,"dents"],
+["Combien de joueurs y a-t-il en tout sur le terrain pendant un match de rugby à XV ?",30,"joueurs"],
+["En quelle année est sorti le premier film « Star Wars » ?",1977,""],
+["Combien de cordes compte une harpe de concert ?",47,"cordes"],
+["Combien d'os y a-t-il dans une main humaine ?",27,"os"],
+["En quelle année a été créé YouTube ?",2005,""],
+["Combien de litres de sang circulent dans le corps d'un adulte ?",5,"litres"],
+["Combien de secondes y a-t-il dans une journée ?",86400,"secondes"],
+["Quelle est l'altitude du mont Blanc ?",4806,"mètres"],
+["Combien de cartes compte un jeu de tarot ?",78,"cartes"],
+["Combien de cases compte le plateau du Monopoly ?",40,"cases"],
+["En quelle année a eu lieu la première Coupe du monde de football ?",1930,""],
+["Combien de pattes a un homard, pinces comprises ?",10,"pattes"],
+["Combien de kilomètres séparent Paris de New York à vol d'oiseau ?",5837,"kilomètres"]
 ],
 CHARS: ["Jteub","Daron","Tarine","Silfrère"],
 CHAR_JOIN: ["Jteub débarque ! Planquez le saucisson.","Le Daron est dans la place. Respect aux anciens… et à celui qui paie l'électricité.","Tarine entre en scène ! Mes antennes en frétillent.","Silfrère arrive en maillot. Il va falloir courir, les amis."],
@@ -300,19 +535,26 @@ L: {
   "Scannez le code. Je n'ai pas toute la nuit… enfin si, je suis nocturne.",
   "J'ai survécu aux dinosaures, je survivrai bien à vos réponses.",
   "Plus on est de fous, plus il y a de miettes.",
-  "Quelqu'un lance la partie depuis son téléphone ? Mes antennes s'impatientent."
+  "Quelqu'un lance la partie depuis son téléphone ? Mes antennes s'impatientent.",
+  "Installez-vous. Moi, je reste près de la plinthe, au cas où.",
+  "Vérifiez vos batteries. Un cafard tient un mois sans manger, vos téléphones beaucoup moins.",
+  "La règle est simple : répondez vite, et ne marchez pas sur le présentateur."
  ],
  "join": [
   "{n} entre dans la cuisine !",
   "Tiens, {n} ! Cachez les miettes.",
-  "Bienvenue {n} ! Attention où tu marches."
+  "Bienvenue {n} ! Attention où tu marches.",
+  "{n} est là ! Les miettes n'ont qu'à bien se tenir.",
+  "Oh, {n} ! Je t'ai vu passer sous la porte."
  ],
  "joinx": [
-  "Un nouveau joueur entre dans la cuisine !"
+  "Un nouveau joueur entre dans la cuisine !",
+  "Encore un ! La cuisine se remplit."
  ],
  "intro": [
   "Bienvenue au Grand Tournoi du Cafard ! Plusieurs épreuves, une grande finale, et un seul champion de la cuisine.",
-  "C'est parti pour le Grand Tournoi ! Téléphones en main. Les lents finissent sous la pantoufle."
+  "C'est parti pour le Grand Tournoi ! Téléphones en main. Les lents finissent sous la pantoufle.",
+  "Mesdames et messieurs, le Grand Tournoi du Cafard ! Ce soir, quelqu'un repartira champion. Les autres repartiront vexés."
  ],
  "rules": {
   "qcm": "Quiz ! Quatre réponses, une seule bonne. Plus tu réponds vite, plus tu marques.",
@@ -321,7 +563,7 @@ L: {
   "course": "La Course des Cafards ! Tapez gauche, droite, gauche, droite, le plus vite possible. Le premier derrière le frigo a gagné.",
   "estim": "Le Juste Chiffre ! Tapez votre estimation. Le plus proche de la vérité rafle la mise.",
   "reflex": "Lumière ! Quand la lumière s'allume, tapez votre écran le plus vite possible. Avant, c'est grillé.",
-  "final": "La Grande Finale ! Les deux meilleurs s'affrontent en duel. Le premier à trois points gagne. Les autres, pariez sur votre champion et ensorcelez son adversaire."
+  "final": "La Grande Finale ! Les deux meilleurs s'affrontent en duel. Le premier à trois points remporte le tournoi et la prime de champion. Les autres, pariez sur votre champion et ensorcelez son adversaire."
  },
  "ans": [
   "Réponse A.",
@@ -331,97 +573,159 @@ L: {
  ],
  "allok": [
   "Tout le monde a bon ! Vous avez triché, avouez.",
-  "Carton plein ! Je suis presque fier de vous."
+  "Carton plein ! Je suis presque fier de vous.",
+  "Tous bons ! Ma grand-mère blatte aurait fait pareil.",
+  "Sans faute collective. Je vais devoir sortir les questions de la cave."
  ],
  "none": [
   "Personne ?! Même mes cousins les cloportes le savaient.",
   "Zéro pointé. Je retourne sous l'évier.",
-  "Aïe aïe aïe. On va dire que c'était une question piège."
+  "Aïe aïe aïe. On va dire que c'était une question piège.",
+  "Aucune bonne réponse. Je note : famille sympathique, mais perfectible.",
+  "Raté pour tout le monde ! Même la poubelle est déçue.",
+  "Personne n'a bon. Et dire que j'ai annulé une soirée miettes pour vous."
  ],
  "silent": [
   "Il y a quelqu'un ? Toc toc ?",
-  "Personne n'a répondu. Vous étiez partis chercher des chips ?"
+  "Personne n'a répondu. Vous étiez partis chercher des chips ?",
+  "Aucune réponse. Je parle tout seul, comme d'habitude."
  ],
  "fast": [
   "Bravo {n} ! Plus rapide que moi quand on allume la lumière.",
   "{n}, vif comme un cafard sur une miette !",
-  "{n} a été le plus rapide. Respect, de la part de mes six pattes."
+  "{n} a été le plus rapide. Respect, de la part de mes six pattes.",
+  "{n} dégaine plus vite que la bombe insecticide !",
+  "Rapide et juste, {n}. Tu fais peur à mes antennes.",
+  "{n} en premier ! Les autres, vous dormez sous le canapé ?"
  ],
  "fastx": [
-  "Bien joué ! Vif comme un cafard sur une miette."
+  "Bien joué ! Vif comme un cafard sur une miette.",
+  "Rapide et juste ! Mes antennes en tremblent.",
+  "Quelle vitesse ! On dirait moi devant une pantoufle."
  ],
  "lead": [
   "{n} mène la danse.",
   "{n} est en tête. Les autres, on se réveille !",
-  "Pour l'instant, c'est {n} qui règne sur la cuisine."
+  "Pour l'instant, c'est {n} qui règne sur la cuisine.",
+  "{n} caracole en tête. Profites-en, ça ne dure jamais.",
+  "{n} domine. À mon avis, les sorts vont pleuvoir.",
+  "Tout le monde court derrière {n}."
  ],
  "leadx": [
-  "Le classement bouge ! Rien n'est joué."
+  "Le classement bouge ! Rien n'est joué.",
+  "On s'accroche au classement ! Tout reste possible.",
+  "Le leader n'a qu'à bien se tenir."
  ],
  "tie": [
-  "Égalité en tête ! Ça va se jouer à une antenne près."
+  "Égalité en tête ! Ça va se jouer à une antenne près.",
+  "Égalité au sommet ! Poussez-vous, il n'y a pas de place pour deux."
  ],
  "charges": [
-  "Nouveaux sorts distribués ! Les derniers en reçoivent davantage, c'est cadeau."
+  "Nouveaux sorts distribués ! Les derniers en reçoivent davantage, c'est cadeau.",
+  "Distribution de sorts ! Faites-en bon usage. Ou pas.",
+  "Voilà des sorts tout frais. Les derniers sont les mieux servis."
  ],
  "tri_win": [
   "{n} trie plus vite que son ombre !",
-  "Le roi du rangement, c'est {n}. Ta chambre doit être impeccable."
+  "Le roi du rangement, c'est {n}. Ta chambre doit être impeccable.",
+  "{n} range tout au bon endroit. Tu viens faire mes placards ?",
+  "Tri impeccable, {n}. Le recyclage te dit merci."
  ],
  "tri_bad": [
-  "Quel bazar ! On dirait le tiroir à couverts."
+  "Quel bazar ! On dirait le tiroir à couverts.",
+  "Tout est mélangé ! Une vraie chambre d'ado.",
+  "Le tri, ce n'est pas votre fort. La poubelle jaune pleure."
  ],
  "course_go": [
   "À vos marques… Prêts… Partez !"
  ],
  "course_win": [
   "{n} franchit la ligne en tête ! Quelles pattes !",
-  "Victoire de {n} ! Même moi, je ne cours pas si vite."
+  "Victoire de {n} ! Même moi, je ne cours pas si vite.",
+  "{n} arrive en premier derrière le frigo !",
+  "{n} a des pattes de champion !"
  ],
  "est_win": [
   "{n} avait le compas dans l'œil !",
-  "Le plus proche, c'est {n}. Joli flair."
+  "Le plus proche, c'est {n}. Joli flair.",
+  "{n} vise juste ! Ou alors, c'est un coup de chance.",
+  "Bien estimé, {n}. Tu comptes les miettes, toi aussi ?"
  ],
  "est_exact": [
-  "Pile dessus, {n} ! Tu avais les réponses, ou quoi ?"
+  "Pile dessus, {n} ! Tu avais les réponses, ou quoi ?",
+  "Le chiffre exact, {n} ! Je suis soufflé."
  ],
  "est_none": [
-  "Personne n'a osé un chiffre. Courageux, mais pas téméraires."
+  "Personne n'a osé un chiffre. Courageux, mais pas téméraires.",
+  "Aucun chiffre. Vous avez oublié comment on compte ?"
  ],
  "reflex_wait": [
   "Chut… Attendez la lumière…",
   "Pas un geste… La lumière va s'allumer…",
-  "Silence dans la cuisine…"
+  "Silence dans la cuisine…",
+  "Ne bougez plus… Attendez…",
+  "Tout doux… La lumière arrive…"
  ],
  "reflex_win": [
   "{n} a les réflexes d'un cafard. C'est un compliment.",
-  "{n} le plus rapide ! Un vrai nuisible."
+  "{n} le plus rapide ! Un vrai nuisible.",
+  "{n} bondit le premier !",
+  "{n}, plus rapide que l'interrupteur !"
  ],
  "reflex_bad": [
   "Tout le monde grillé ! Quelle bande d'impatients.",
-  "Trop lents ! La pantoufle vous a eus."
+  "Trop lents ! La pantoufle vous a eus.",
+  "Personne n'a tapé à temps. Vous dormez ?"
  ],
  "spell_cast": [
   "{n} jette un sort !",
-  "Attention, {n} sort sa baguette !"
+  "Attention, {n} sort sa baguette !",
+  "{n} prépare un mauvais coup !",
+  "Abracadabra ! {n} lance un sort."
  ],
  "spell_castx": [
-  "Un sort est jeté !"
+  "Un sort est jeté !",
+  "Abracadabra ! Ça va faire mal.",
+  "Oh oh, un mauvais coup se prépare !"
  ],
  "spell": {
-  "glue": "De la glue verte pour {m} ! Ça va coller.",
-  "glace": "{m} est congelé ! Il va falloir briser la glace.",
-  "cafards": "Mes cousins envahissent l'écran de {m} !",
-  "noir": "Panne de courant chez {m} ! Sors la lampe torche.",
-  "miroir": "{m} va devoir lire à l'envers. Bon courage.",
-  "seisme": "Ça tremble chez {m} !",
-  "mini": "Des boutons minuscules pour {m}. Sors ta loupe."
+  "glue": [
+   "De la glue verte pour {m} ! Ça va coller.",
+   "{m} est tout collant ! Frotte, frotte, frotte."
+  ],
+  "glace": [
+   "{m} est congelé ! Il va falloir briser la glace.",
+   "Brrr ! {m} est pris dans la glace."
+  ],
+  "cafards": [
+   "Mes cousins envahissent l'écran de {m} !",
+   "La famille débarque chez {m} ! Bon courage pour le ménage."
+  ],
+  "noir": [
+   "Panne de courant chez {m} ! Sors la lampe torche.",
+   "Extinction des feux chez {m} !"
+  ],
+  "miroir": [
+   "{m} va devoir lire à l'envers. Bon courage.",
+   "Tout est à l'envers pour {m} !"
+  ],
+  "seisme": [
+   "Ça tremble chez {m} !",
+   "Tremblement de terre sur le téléphone de {m} !"
+  ],
+  "mini": [
+   "Des boutons minuscules pour {m}. Sors ta loupe.",
+   "{m} va avoir besoin de lunettes !"
+  ]
  },
  "shield_up": [
-  "{n} lève son bouclier. Prudent."
+  "{n} lève son bouclier. Prudent.",
+  "{n} se cache derrière un bouclier. Malin."
  ],
  "shield_hit": [
-  "Bouclier ! Le sort repart à l'envoyeur. Bien fait."
+  "Bouclier ! Le sort repart à l'envoyeur. Bien fait.",
+  "Renvoyé à l'expéditeur ! Ça t'apprendra.",
+  "Le bouclier a parlé. Retour à l'envoyeur !"
  ],
  "fin_intro": [
   "Place à la grande finale ! {n} contre {m}."
@@ -431,24 +735,32 @@ L: {
  ],
  "fin_point": [
   "Point pour {n} !",
-  "{n} marque !"
+  "{n} marque !",
+  "Et un point pour {n} !",
+  "{n} frappe encore !"
  ],
  "fin_pointx": [
-  "Un point de plus dans ce duel !"
+  "Un point de plus dans ce duel !",
+  "Le duel s'emballe !"
  ],
  "fin_none": [
-  "Personne ne marque. Vous le faites exprès ?"
+  "Personne ne marque. Vous le faites exprès ?",
+  "Raté des deux côtés. Belle finale…"
  ],
  "fin_match": [
-  "Balle de match pour {n} !"
+  "Balle de match pour {n} !",
+  "{n} n'est plus qu'à un point du titre !"
  ],
  "win": [
   "Et le grand gagnant est… {n} ! Tu gagnes le droit de sortir la poubelle.",
   "{n} remporte le Grand Tournoi du Cafard ! Moi, je retourne derrière le frigo.",
-  "Victoire de {n} ! Les autres, vous ferez la vaisselle."
+  "Victoire de {n} ! Les autres, vous ferez la vaisselle.",
+  "{n} est champion ! Je te cède ma place derrière le frigo.",
+  "Victoire écrasante de {n}… Pardon, je n'aime pas ce mot."
  ],
  "winx": [
-  "Nous avons un champion ! Les autres, vous ferez la vaisselle."
+  "Nous avons un champion ! Les autres, vous ferez la vaisselle.",
+  "Le tournoi a son champion ! Applaudissez, moi je n'ai pas de mains."
  ],
  "wintie": [
   "Égalité parfaite au sommet ! Vous partagerez les miettes."
@@ -461,6 +773,38 @@ L: {
  ],
  "again": [
   "On remet ça ? Je n'ai rien de prévu avant l'aube."
+ ],
+ "gate": [
+  "Maintenez tous votre bouton pour lancer la suite !",
+  "Doigts sur les boutons ! On repart quand tout le monde est prêt.",
+  "Quand vous êtes prêts, maintenez le bouton. Tous ensemble !"
+ ],
+ "gate_wait": [
+  "{n}, on t'attend ! Pose ton doigt sur le bouton.",
+  "Allô, {n} ? Le bouton ne va pas s'appuyer tout seul.",
+  "On n'attend plus que {n}."
+ ],
+ "gate_waitx": [
+  "Il manque encore un doigt sur un bouton !",
+  "Tout le monde appuie en même temps, s'il vous plaît !"
+ ],
+ "streak": [
+  "{n} est en feu ! Trois bonnes réponses d'affilée.",
+  "{n} enchaîne ! Quelqu'un a un sort pour calmer ça ?"
+ ],
+ "streakx": [
+  "Quelle série ! Ça sent le roussi pour les autres."
+ ],
+ "lone": [
+  "Seul {n} avait la bonne réponse ! Les autres, au coin.",
+  "{n}, seul contre tous, et seul à avoir bon."
+ ],
+ "lonex": [
+  "Une seule bonne réponse ! Bravo au rescapé."
+ ],
+ "lastp": [
+  "Courage, {n} ! Le dernier reçoit plus de sorts. Venge-toi.",
+  "{n} ferme la marche. Chez les cafards, on appelle ça une stratégie."
  ]
 }
 };
